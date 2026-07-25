@@ -1,3458 +1,1214 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FORISA NEWS INTELLIGENCE - Executive Information Radar</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
-/* ============================================
-   FORISA NEWS INTELLIGENCE
-   Executive Dashboard Styles
-   Version 1.0
-   ============================================ */
-
-/* CSS Variables */
-:root {
-    /* Colors - Dark Navy Theme */
-    --navy-900: #0a0e1a;
-    --navy-800: #0f1525;
-    --navy-700: #141d30;
-    --navy-600: #1a2540;
-    --navy-500: #223055;
-    --navy-400: #2d3f6b;
-    --navy-300: #3d5280;
-
-    /* Accent Colors */
-    --gold-500: #c9a84c;
-    --gold-400: #d4b85e;
-    --gold-300: #e0c97a;
-    --gold-600: #b89a3e;
-
-    /* Semantic Colors */
-    --critical: #e74c3c;
-    --critical-bg: rgba(231, 76, 60, 0.1);
-    --high: #e67e22;
-    --high-bg: rgba(230, 126, 34, 0.1);
-    --medium: #f39c12;
-    --medium-bg: rgba(243, 156, 18, 0.1);
-    --low: #27ae60;
-    --low-bg: rgba(39, 174, 96, 0.1);
-
-    /* Text Colors */
-    --text-primary: #e8ecf1;
-    --text-secondary: #9aa5b8;
-    --text-muted: #5a6a85;
-    --text-inverse: #0a0e1a;
-
-    /* Borders */
-    --border-color: rgba(255, 255, 255, 0.06);
-    --border-hover: rgba(201, 168, 76, 0.3);
-
-    /* Shadows */
-    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
-    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
-    --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.5);
-    --shadow-gold: 0 0 20px rgba(201, 168, 76, 0.15);
-
-    /* Spacing */
-    --space-xs: 4px;
-    --space-sm: 8px;
-    --space-md: 16px;
-    --space-lg: 24px;
-    --space-xl: 32px;
-    --space-2xl: 48px;
-
-    /* Border Radius */
-    --radius-sm: 6px;
-    --radius-md: 10px;
-    --radius-lg: 14px;
-
-    /* Transitions */
-    --transition-fast: 0.15s ease;
-    --transition-normal: 0.25s ease;
-    --transition-slow: 0.4s ease;
-
-    /* Layout */
-    --header-height: 64px;
-    --nav-width: 220px;
-    --nav-collapsed: 60px;
-}
-
-/* Light Mode Variables */
-[data-theme="light"] {
-    --navy-900: #f5f7fa;
-    --navy-800: #eef1f6;
-    --navy-700: #e4e9f0;
-    --navy-600: #d9e0ea;
-    --navy-500: #c8d0dc;
-    --navy-400: #b0bcc8;
-    --navy-300: #98a5b4;
-
-    --text-primary: #1a2332;
-    --text-secondary: #4a5568;
-    --text-muted: #8895a7;
-    --text-inverse: #f5f7fa;
-
-    --border-color: rgba(0, 0, 0, 0.08);
-    --border-hover: rgba(201, 168, 76, 0.5);
-
-    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
-    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
-    --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.12);
-    --shadow-gold: 0 0 20px rgba(201, 168, 76, 0.2);
-}
-
-/* Reset & Base */
-*, *::before, *::after {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    font-size: 15px;
-    scroll-behavior: smooth;
-}
-
-body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    background: var(--navy-900);
-    color: var(--text-primary);
-    line-height: 1.6;
-    overflow-x: hidden;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-}
-
-/* Scrollbar */
-::-webkit-scrollbar {
-    width: 6px;
-}
-::-webkit-scrollbar-track {
-    background: var(--navy-800);
-}
-::-webkit-scrollbar-thumb {
-    background: var(--navy-500);
-    border-radius: 3px;
-}
-::-webkit-scrollbar-thumb:hover {
-    background: var(--gold-500);
-}
-
-/* ============================================
-   APP LAYOUT
-   ============================================ */
-#app {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-}
-
-/* ============================================
-   HEADER
-   ============================================ */
-.app-header {
-    height: var(--header-height);
-    background: var(--navy-800);
-    border-bottom: 1px solid var(--border-color);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 var(--space-lg);
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    backdrop-filter: blur(10px);
-}
-
-.header-left {
-    display: flex;
-    align-items: center;
-}
-
-.logo {
-    display: flex;
-    align-items: center;
-    gap: var(--space-sm);
-}
-
-.logo i {
-    font-size: 1.6rem;
-    color: var(--gold-500);
-}
-
-.logo-text h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.1rem;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    color: var(--text-primary);
-    line-height: 1.2;
-}
-
-.logo-text .tagline {
-    font-size: 0.65rem;
-    font-weight: 500;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--gold-400);
-}
-
-.header-center {
-    flex: 1;
-    display: flex;
-    justify-content: center;
-}
-
-.header-stats {
-    display: flex;
-    align-items: center;
-    gap: var(--space-xl);
-}
-
-.stat-item {
-    display: flex;
-    align-items: center;
-    gap: var(--space-xs);
-    font-size: 0.8rem;
-    color: var(--text-secondary);
-    font-weight: 500;
-}
-
-.stat-item i {
-    font-size: 0.75rem;
-    opacity: 0.7;
-}
-
-.stat-item.critical {
-    color: var(--critical);
-}
-
-.stat-item.critical i {
-    color: var(--critical);
-    opacity: 1;
-    animation: pulse 2s infinite;
-}
-
-@keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.5; }
-}
-
-.header-right {
-    display: flex;
-    align-items: center;
-    gap: var(--space-sm);
-}
-
-.btn-icon {
-    width: 36px;
-    height: 36px;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border-color);
-    background: transparent;
-    color: var(--text-secondary);
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all var(--transition-fast);
-}
-
-.btn-icon:hover {
-    border-color: var(--gold-500);
-    color: var(--gold-400);
-    background: rgba(201, 168, 76, 0.05);
-}
-
-.btn-icon i {
-    font-size: 0.9rem;
-}
-
-/* ============================================
-   SEARCH BAR
-   ============================================ */
-.search-bar {
-    background: var(--navy-800);
-    border-bottom: 1px solid var(--border-color);
-    padding: var(--space-sm) var(--space-lg);
-    transition: all var(--transition-normal);
-}
-
-.search-bar.hidden {
-    display: none;
-}
-
-.search-container {
-    display: flex;
-    align-items: center;
-    gap: var(--space-sm);
-    background: var(--navy-700);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-md);
-    padding: var(--space-sm) var(--space-md);
-    max-width: 600px;
-    margin: 0 auto;
-}
-
-.search-container i {
-    color: var(--text-muted);
-    font-size: 0.9rem;
-}
-
-.search-container input {
-    flex: 1;
-    background: transparent;
-    border: none;
-    color: var(--text-primary);
-    font-size: 0.9rem;
-    outline: none;
-}
-
-.search-container input::placeholder {
-    color: var(--text-muted);
-}
-
-.search-container button {
-    background: transparent;
-    border: none;
-    color: var(--text-muted);
-    cursor: pointer;
-    transition: color var(--transition-fast);
-}
-
-.search-container button:hover {
-    color: var(--critical);
-}
-
-/* ============================================
-   NAVIGATION
-   ============================================ */
-.app-nav {
-    background: var(--navy-800);
-    border-bottom: 1px solid var(--border-color);
-    padding: 0 var(--space-lg);
-}
-
-.nav-menu {
-    display: flex;
-    list-style: none;
-    gap: var(--space-xs);
-}
-
-.nav-item {
-    display: flex;
-    align-items: center;
-    gap: var(--space-sm);
-    padding: var(--space-sm) var(--space-md);
-    color: var(--text-secondary);
-    font-size: 0.85rem;
-    font-weight: 500;
-    cursor: pointer;
-    border-bottom: 2px solid transparent;
-    transition: all var(--transition-fast);
-    white-space: nowrap;
-}
-
-.nav-item i {
-    font-size: 0.85rem;
-}
-
-.nav-item:hover {
-    color: var(--text-primary);
-    background: rgba(255, 255, 255, 0.03);
-}
-
-.nav-item.active {
-    color: var(--gold-400);
-    border-bottom-color: var(--gold-500);
-    background: rgba(201, 168, 76, 0.05);
-}
-
-/* ============================================
-   MAIN CONTENT
-   ============================================ */
-.app-main {
-    flex: 1;
-    padding: var(--space-lg);
-    overflow-y: auto;
-}
-
-.page {
-    display: none;
-    animation: fadeIn 0.3s ease;
-}
-
-.page.active {
-    display: block;
-}
-
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-.page-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: var(--space-xl);
-    padding-bottom: var(--space-md);
-    border-bottom: 1px solid var(--border-color);
-}
-
-.page-header h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.4rem;
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    gap: var(--space-sm);
-}
-
-.page-header h2 i {
-    color: var(--gold-500);
-    font-size: 1.1rem;
-}
-
-.page-subtitle {
-    font-size: 0.85rem;
-    color: var(--text-muted);
-    font-weight: 400;
-}
-
-/* ============================================
-   BUTTONS
-   ============================================ */
-.btn-primary {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-sm);
-    padding: var(--space-sm) var(--space-md);
-    background: var(--gold-500);
-    color: var(--text-inverse);
-    border: none;
-    border-radius: var(--radius-sm);
-    font-size: 0.85rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all var(--transition-fast);
-    letter-spacing: 0.3px;
-}
-
-.btn-primary:hover {
-    background: var(--gold-400);
-    box-shadow: var(--shadow-gold);
-    transform: translateY(-1px);
-}
-
-.btn-secondary {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-xs);
-    padding: var(--space-xs) var(--space-sm);
-    background: var(--navy-600);
-    color: var(--text-secondary);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-sm);
-    font-size: 0.8rem;
-    font-weight: 500;
-    cursor: pointer;
-    transition: all var(--transition-fast);
-}
-
-.btn-secondary:hover {
-    border-color: var(--gold-500);
-    color: var(--gold-400);
-}
-
-.btn-outline {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-sm);
-    padding: var(--space-sm) var(--space-lg);
-    background: transparent;
-    color: var(--gold-400);
-    border: 1px solid var(--gold-500);
-    border-radius: var(--radius-sm);
-    font-size: 0.85rem;
-    font-weight: 500;
-    cursor: pointer;
-    transition: all var(--transition-fast);
-}
-
-.btn-outline:hover {
-    background: rgba(201, 168, 76, 0.1);
-    box-shadow: var(--shadow-gold);
-}
-
-.btn-danger {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-xs);
-    padding: var(--space-xs) var(--space-sm);
-    background: var(--critical-bg);
-    color: var(--critical);
-    border: 1px solid rgba(231, 76, 60, 0.3);
-    border-radius: var(--radius-sm);
-    font-size: 0.8rem;
-    font-weight: 500;
-    cursor: pointer;
-    transition: all var(--transition-fast);
-}
-
-.btn-danger:hover {
-    background: rgba(231, 76, 60, 0.2);
-}
-
-/* ============================================
-   EXECUTIVE BRIEFING
-   ============================================ */
-.executive-briefing {
-    background: var(--navy-800);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-lg);
-    margin-bottom: var(--space-xl);
-    overflow: hidden;
-}
-
-.briefing-header {
-    display: flex;
-    align-items: center;
-    gap: var(--space-sm);
-    padding: var(--space-md) var(--space-lg);
-    background: rgba(201, 168, 76, 0.08);
-    border-bottom: 1px solid var(--border-color);
-}
-
-.briefing-header i {
-    color: var(--gold-500);
-    font-size: 1rem;
-}
-
-.briefing-header h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.1rem;
-    font-weight: 600;
-    flex: 1;
-}
-
-.briefing-count {
-    font-size: 0.75rem;
-    color: var(--gold-400);
-    font-weight: 500;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-}
-
-.briefing-list {
-    padding: var(--space-md);
-}
-
-.briefing-item {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--space-md);
-    padding: var(--space-md);
-    border-bottom: 1px solid var(--border-color);
-    cursor: pointer;
-    transition: all var(--transition-fast);
-    border-radius: var(--radius-sm);
-}
-
-.briefing-item:last-child {
-    border-bottom: none;
-}
-
-.briefing-item:hover {
-    background: rgba(255, 255, 255, 0.03);
-}
-
-.briefing-rank {
-    width: 36px;
-    height: 36px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: var(--radius-sm);
-    font-weight: 700;
-    font-size: 0.9rem;
-    flex-shrink: 0;
-}
-
-.briefing-rank.rank-1 {
-    background: rgba(201, 168, 76, 0.1);
-    color: var(--gold-500);
-    border: 1px solid rgba(201, 168, 76, 0.3);
-}
-
-.briefing-rank.rank-2 {
-    background: rgba(192, 192, 192, 0.1);
-    color: #b0b0b0;
-    border: 1px solid rgba(192, 192, 192, 0.2);
-}
-
-.briefing-rank.rank-3 {
-    background: rgba(205, 127, 50, 0.1);
-    color: #cd7f32;
-    border: 1px solid rgba(205, 127, 50, 0.2);
-}
-
-.briefing-rank.rank-other {
-    background: var(--navy-700);
-    color: var(--text-muted);
-    border: 1px solid var(--border-color);
-}
-
-.briefing-content {
-    flex: 1;
-    min-width: 0;
-}
-
-.briefing-content h4 {
-    font-size: 0.95rem;
-    font-weight: 600;
-    color: var(--text-primary);
-    margin-bottom: var(--space-xs);
-    line-height: 1.4;
-}
-
-.briefing-meta {
-    display: flex;
-    align-items: center;
-    gap: var(--space-sm);
-    font-size: 0.75rem;
-    color: var(--text-muted);
-}
-
-.briefing-meta .source {
-    color: var(--gold-400);
-    font-weight: 500;
-}
-
-.briefing-meta .category-tag {
-    padding: 1px 8px;
-    border-radius: 12px;
-    font-size: 0.7rem;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-
-.briefing-impact {
-    display: flex;
-    align-items: center;
-    gap: var(--space-xs);
-    margin-top: var(--space-xs);
-}
-
-.impact-badge {
-    padding: 2px 8px;
-    border-radius: 4px;
-    font-size: 0.7rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-
-.impact-badge.critical {
-    background: var(--critical-bg);
-    color: var(--critical);
-}
-
-.impact-badge.high {
-    background: var(--high-bg);
-    color: var(--high);
-}
-
-.impact-badge.medium {
-    background: var(--medium-bg);
-    color: var(--medium);
-}
-
-.impact-badge.low {
-    background: var(--low-bg);
-    color: var(--low);
-}
-
-.score-badge {
-    padding: 2px 10px;
-    border-radius: 4px;
-    font-size: 0.75rem;
-    font-weight: 700;
-    background: var(--navy-600);
-    color: var(--gold-400);
-    border: 1px solid rgba(201, 168, 76, 0.2);
-}
-
-/* ============================================
-   CATEGORY OVERVIEW
-   ============================================ */
-.category-overview {
-    margin-bottom: var(--space-xl);
-}
-
-.category-overview h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.1rem;
-    font-weight: 600;
-    margin-bottom: var(--space-md);
-    display: flex;
-    align-items: center;
-    gap: var(--space-sm);
-}
-
-.category-overview h3 i {
-    color: var(--gold-500);
-}
-
-.category-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: var(--space-md);
-}
-
-.category-card {
-    background: var(--navy-800);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-md);
-    padding: var(--space-lg);
-    cursor: pointer;
-    transition: all var(--transition-normal);
-    position: relative;
-    overflow: hidden;
-}
-
-.category-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 3px;
-    background: var(--gold-500);
-    opacity: 0;
-    transition: opacity var(--transition-normal);
-}
-
-.category-card:hover {
-    border-color: var(--border-hover);
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
-}
-
-.category-card:hover::before {
-    opacity: 1;
-}
-
-.category-card .category-icon {
-    width: 40px;
-    height: 40px;
-    border-radius: var(--radius-sm);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: var(--space-sm);
-    font-size: 1.1rem;
-}
-
-.category-card h4 {
-    font-size: 0.95rem;
-    font-weight: 600;
-    margin-bottom: var(--space-xs);
-}
-
-.category-card .category-count {
-    font-size: 0.8rem;
-    color: var(--text-muted);
-}
-
-.category-card .category-trend {
-    margin-top: var(--space-sm);
-    font-size: 0.75rem;
-    display: flex;
-    align-items: center;
-    gap: var(--space-xs);
-}
-
-.category-card .category-trend.up {
-    color: var(--low);
-}
-
-.category-card .category-trend.down {
-    color: var(--critical);
-}
-
-/* ============================================
-   NEWS CARDS
-   ============================================ */
-.news-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
-    gap: var(--space-lg);
-}
-
-.news-card {
-    background: var(--navy-800);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    transition: all var(--transition-normal);
-    cursor: pointer;
-    position: relative;
-}
-
-.news-card:hover {
-    border-color: var(--border-hover);
-    box-shadow: var(--shadow-md);
-    transform: translateY(-2px);
-}
-
-.news-card.critical {
-    border-color: rgba(231, 76, 60, 0.3);
-}
-
-.news-card.critical:hover {
-    border-color: rgba(231, 76, 60, 0.5);
-    box-shadow: 0 4px 20px rgba(231, 76, 60, 0.15);
-}
-
-.news-card-header {
-    padding: var(--space-md) var(--space-lg);
-    border-bottom: 1px solid var(--border-color);
-}
-
-.news-card-header .news-source {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: var(--space-sm);
-}
-
-.news-source-info {
-    display: flex;
-    align-items: center;
-    gap: var(--space-sm);
-}
-
-.source-badge {
-    font-size: 0.75rem;
-    font-weight: 600;
-    color: var(--gold-400);
-    letter-spacing: 0.5px;
-}
-
-.news-time {
-    font-size: 0.75rem;
-    color: var(--text-muted);
-}
-
-.news-card-header h3 {
-    font-size: 1rem;
-    font-weight: 600;
-    line-height: 1.4;
-    color: var(--text-primary);
-}
-
-.news-card-body {
-    padding: var(--space-md) var(--space-lg);
-}
-
-.news-summary {
-    font-size: 0.85rem;
-    color: var(--text-secondary);
-    line-height: 1.6;
-    margin-bottom: var(--space-md);
-}
-
-.news-insight {
-    background: rgba(201, 168, 76, 0.05);
-    border-left: 3px solid var(--gold-500);
-    padding: var(--space-sm) var(--space-md);
-    margin-bottom: var(--space-md);
-    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-}
-
-.news-insight-label {
-    font-size: 0.7rem;
-    font-weight: 600;
-    color: var(--gold-400);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    margin-bottom: var(--space-xs);
-}
-
-.news-insight p {
-    font-size: 0.8rem;
-    color: var(--text-secondary);
-    line-height: 1.5;
-}
-
-.news-impact-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-sm);
-    margin-bottom: var(--space-md);
-}
-
-.impact-cell {
-    text-align: center;
-    padding: var(--space-sm);
-    background: var(--navy-700);
-    border-radius: var(--radius-sm);
-}
-
-.impact-cell-label {
-    font-size: 0.65rem;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    margin-bottom: var(--space-xs);
-}
-
-.impact-cell-value {
-    font-size: 0.8rem;
-    font-weight: 700;
-}
-
-.impact-cell-value.low { color: var(--low); }
-.impact-cell-value.medium { color: var(--medium); }
-.impact-cell-value.high { color: var(--high); }
-.impact-cell-value.critical { color: var(--critical); }
-
-.news-card-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: var(--space-sm) var(--space-lg);
-    border-top: 1px solid var(--border-color);
-    background: var(--navy-700);
-}
-
-.score-display {
-    display: flex;
-    align-items: center;
-    gap: var(--space-xs);
-}
-
-.score-display .score-value {
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: var(--gold-400);
-}
-
-.score-display .score-label {
-    font-size: 0.7rem;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-
-.priority-badge {
-    padding: 2px 10px;
-    border-radius: 4px;
-    font-size: 0.7rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-
-.priority-badge.critical {
-    background: var(--critical-bg);
-    color: var(--critical);
-}
-
-.priority-badge.high {
-    background: var(--high-bg);
-    color: var(--high);
-}
-
-.priority-badge.medium {
-    background: var(--medium-bg);
-    color: var(--medium);
-}
-
-.priority-badge.low {
-    background: var(--low-bg);
-    color: var(--low);
-}
-
-.news-actions {
-    display: flex;
-    gap: var(--space-xs);
-}
-
-.news-actions button {
-    width: 28px;
-    height: 28px;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border-color);
-    background: transparent;
-    color: var(--text-muted);
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all var(--transition-fast);
-    font-size: 0.75rem;
-}
-
-.news-actions button:hover {
-    border-color: var(--gold-500);
-    color: var(--gold-400);
-}
-
-.news-actions button.saved {
-    color: var(--gold-500);
-    border-color: var(--gold-500);
-    background: rgba(201, 168, 76, 0.1);
-}
-
-/* ============================================
-   NEWS FEED LIST
-   ============================================ */
-.news-feed-list {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-md);
-}
-
-.news-feed-item {
-    background: var(--navy-800);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-lg);
-    padding: var(--space-lg);
-    cursor: pointer;
-    transition: all var(--transition-normal);
-    display: flex;
-    gap: var(--space-lg);
-}
-
-.news-feed-item:hover {
-    border-color: var(--border-hover);
-    box-shadow: var(--shadow-md);
-}
-
-.news-feed-item .feed-image {
-    width: 180px;
-    height: 120px;
-    border-radius: var(--radius-sm);
-    background: var(--navy-600);
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--text-muted);
-    font-size: 2rem;
-    overflow: hidden;
-}
-
-.news-feed-item .feed-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.news-feed-item .feed-content {
-    flex: 1;
-    min-width: 0;
-}
-
-.news-feed-item .feed-header {
-    display: flex;
-    align-items: center;
-    gap: var(--space-sm);
-    margin-bottom: var(--space-sm);
-}
-
-.news-feed-item .feed-source {
-    font-size: 0.75rem;
-    font-weight: 600;
-    color: var(--gold-400);
-}
-
-.news-feed-item .feed-category {
-    padding: 1px 8px;
-    border-radius: 12px;
-    font-size: 0.7rem;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-
-.news-feed-item .feed-time {
-    font-size: 0.75rem;
-    color: var(--text-muted);
-    margin-left: auto;
-}
-
-.news-feed-item h3 {
-    font-size: 1rem;
-    font-weight: 600;
-    line-height: 1.4;
-    margin-bottom: var(--space-sm);
-}
-
-.news-feed-item .feed-summary {
-    font-size: 0.85rem;
-    color: var(--text-secondary);
-    line-height: 1.5;
-    margin-bottom: var(--space-sm);
-}
-
-.news-feed-item .feed-footer {
-    display: flex;
-    align-items: center;
-    gap: var(--space-md);
-}
-
-/* ============================================
-   FILTER BAR
-   ============================================ */
-.filter-bar {
-    display: flex;
-    align-items: center;
-    gap: var(--space-md);
-    flex-wrap: wrap;
-}
-
-.filter-group {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-xs);
-}
-
-.filter-group label {
-    font-size: 0.7rem;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    font-weight: 500;
-}
-
-.filter-group select {
-    padding: var(--space-xs) var(--space-sm);
-    background: var(--navy-700);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-sm);
-    color: var(--text-primary);
-    font-size: 0.85rem;
-    min-width: 140px;
-    cursor: pointer;
-    outline: none;
-    transition: border-color var(--transition-fast);
-}
-
-.filter-group select:focus {
-    border-color: var(--gold-500);
-}
-
-/* ============================================
-   LOAD MORE
-   ============================================ */
-.load-more {
-    text-align: center;
-    padding: var(--space-xl);
-}
-
-/* ============================================
-   CRITICAL SECTION
-   ============================================ */
-.critical-section {
-    margin-bottom: var(--space-xl);
-}
-
-.critical-section h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.1rem;
-    font-weight: 600;
-    margin-bottom: var(--space-md);
-    display: flex;
-    align-items: center;
-    gap: var(--space-sm);
-    color: var(--critical);
-}
-
-.critical-section h3 i {
-    animation: pulse 2s infinite;
-}
-
-/* ============================================
-   INTELLIGENCE PAGE
-   ============================================ */
-.intelligence-content {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-xl);
-}
-
-.intel-section {
-    background: var(--navy-800);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-}
-
-.intel-section-header {
-    display: flex;
-    align-items: center;
-    gap: var(--space-sm);
-    padding: var(--space-md) var(--space-lg);
-    background: rgba(201, 168, 76, 0.05);
-    border-bottom: 1px solid var(--border-color);
-}
-
-.intel-section-header i {
-    color: var(--gold-500);
-    font-size: 1rem;
-}
-
-.intel-section-header h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.05rem;
-    font-weight: 600;
-}
-
-.intel-section-body {
-    padding: var(--space-lg);
-}
-
-.intel-item {
-    padding: var(--space-md) 0;
-    border-bottom: 1px solid var(--border-color);
-}
-
-.intel-item:last-child {
-    border-bottom: none;
-}
-
-.intel-item h4 {
-    font-size: 0.95rem;
-    font-weight: 600;
-    margin-bottom: var(--space-xs);
-    color: var(--text-primary);
-}
-
-.intel-item p {
-    font-size: 0.85rem;
-    color: var(--text-secondary);
-    line-height: 1.6;
-}
-
-.intel-item .intel-meta {
-    display: flex;
-    align-items: center;
-    gap: var(--space-sm);
-    margin-top: var(--space-sm);
-    font-size: 0.75rem;
-    color: var(--text-muted);
-}
-
-/* ============================================
-   RISK RADAR PAGE
-   ============================================ */
-.risk-content {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-xl);
-}
-
-.risk-overview {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: var(--space-md);
-}
-
-.risk-metric-card {
-    background: var(--navy-800);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-md);
-    padding: var(--space-lg);
-    text-align: center;
-    transition: all var(--transition-normal);
-}
-
-.risk-metric-card:hover {
-    border-color: var(--border-hover);
-    transform: translateY(-2px);
-}
-
-.risk-metric-card .metric-value {
-    font-size: 2rem;
-    font-weight: 700;
-    margin-bottom: var(--space-xs);
-}
-
-.risk-metric-card .metric-value.critical { color: var(--critical); }
-.risk-metric-card .metric-value.high { color: var(--high); }
-.risk-metric-card .metric-value.medium { color: var(--medium); }
-.risk-metric-card .metric-value.low { color: var(--low); }
-
-.risk-metric-card .metric-label {
-    font-size: 0.8rem;
-    color: var(--text-secondary);
-    font-weight: 500;
-}
-
-.risk-item {
-    background: var(--navy-800);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-lg);
-    padding: var(--space-lg);
-    margin-bottom: var(--space-md);
-    transition: all var(--transition-normal);
-}
-
-.risk-item:hover {
-    border-color: var(--border-hover);
-}
-
-.risk-item-header {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    margin-bottom: var(--space-md);
-}
-
-.risk-item-header h4 {
-    font-size: 1rem;
-    font-weight: 600;
-    flex: 1;
-    margin-right: var(--space-md);
-}
-
-.risk-level-badge {
-    padding: 4px 12px;
-    border-radius: var(--radius-sm);
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    white-space: nowrap;
-}
-
-.risk-level-badge.critical {
-    background: var(--critical-bg);
-    color: var(--critical);
-    border: 1px solid rgba(231, 76, 60, 0.3);
-}
-
-.risk-level-badge.high {
-    background: var(--high-bg);
-    color: var(--high);
-    border: 1px solid rgba(230, 126, 34, 0.3);
-}
-
-.risk-level-badge.medium {
-    background: var(--medium-bg);
-    color: var(--medium);
-    border: 1px solid rgba(243, 156, 18, 0.3);
-}
-
-.risk-analysis-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-md);
-    margin-bottom: var(--space-md);
-}
-
-.risk-analysis-cell {
-    background: var(--navy-700);
-    border-radius: var(--radius-sm);
-    padding: var(--space-md);
-}
-
-.risk-analysis-cell-label {
-    font-size: 0.7rem;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    margin-bottom: var(--space-xs);
-}
-
-.risk-analysis-cell-value {
-    font-size: 0.9rem;
-    font-weight: 600;
-}
-
-.risk-recommendation {
-    background: rgba(201, 168, 76, 0.05);
-    border-left: 3px solid var(--gold-500);
-    padding: var(--space-sm) var(--space-md);
-    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-}
-
-.risk-recommendation-label {
-    font-size: 0.7rem;
-    color: var(--gold-400);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    margin-bottom: var(--space-xs);
-    font-weight: 600;
-}
-
-.risk-recommendation p {
-    font-size: 0.85rem;
-    color: var(--text-secondary);
-    line-height: 1.5;
-}
-
-/* ============================================
-   SETTINGS PAGE
-   ============================================ */
-.settings-content {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-lg);
-    max-width: 800px;
-}
-
-.settings-card {
-    background: var(--navy-800);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-}
-
-.settings-card h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 1rem;
-    font-weight: 600;
-    padding: var(--space-md) var(--space-lg);
-    border-bottom: 1px solid var(--border-color);
-    display: flex;
-    align-items: center;
-    gap: var(--space-sm);
-}
-
-.settings-card h3 i {
-    color: var(--gold-500);
-    font-size: 0.9rem;
-}
-
-.setting-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: var(--space-md) var(--space-lg);
-    border-bottom: 1px solid var(--border-color);
-}
-
-.setting-item:last-child {
-    border-bottom: none;
-}
-
-.setting-info label {
-    display: block;
-    font-size: 0.9rem;
-    font-weight: 500;
-    color: var(--text-primary);
-    margin-bottom: 2px;
-}
-
-.setting-info span {
-    font-size: 0.8rem;
-    color: var(--text-muted);
-}
-
-/* Toggle Switch */
-.toggle-switch {
-    position: relative;
-    width: 44px;
-    height: 24px;
-    cursor: pointer;
-}
-
-.toggle-switch input {
-    opacity: 0;
-    width: 0;
-    height: 0;
-}
-
-.toggle-slider {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: var(--navy-600);
-    border-radius: 24px;
-    transition: background var(--transition-fast);
-}
-
-.toggle-slider::before {
-    content: '';
-    position: absolute;
-    height: 18px;
-    width: 18px;
-    left: 3px;
-    bottom: 3px;
-    background: var(--text-primary);
-    border-radius: 50%;
-    transition: transform var(--transition-fast);
-}
-
-.toggle-switch input:checked + .toggle-slider {
-    background: var(--gold-500);
-}
-
-.toggle-switch input:checked + .toggle-slider::before {
-    transform: translateX(20px);
-}
-
-/* Range Slider */
-.range-slider {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 120px;
-    height: 4px;
-    background: var(--navy-600);
-    border-radius: 2px;
-    outline: none;
-}
-
-.range-slider::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 16px;
-    height: 16px;
-    background: var(--gold-500);
-    border-radius: 50%;
-    cursor: pointer;
-    transition: transform var(--transition-fast);
-}
-
-.range-slider::-webkit-slider-thumb:hover {
-    transform: scale(1.2);
-}
-
-/* About Card */
-.about-card .about-info {
-    padding: var(--space-lg);
-}
-
-.about-logo {
-    display: flex;
-    align-items: center;
-    gap: var(--space-md);
-    margin-bottom: var(--space-md);
-}
-
-.about-logo i {
-    font-size: 2rem;
-    color: var(--gold-500);
-}
-
-.about-logo h4 {
-    font-family: 'Playfair Display', serif;
-    font-size: 1rem;
-    font-weight: 700;
-}
-
-.about-logo span {
-    font-size: 0.8rem;
-    color: var(--text-muted);
-}
-
-.about-info p {
-    font-size: 0.85rem;
-    color: var(--text-secondary);
-    line-height: 1.6;
-    margin-bottom: var(--space-sm);
-}
-
-.about-info .powered-by {
-    font-size: 0.8rem;
-    color: var(--gold-400);
-    margin-top: var(--space-md);
-}
-
-/* ============================================
-   MODAL
-   ============================================ */
-.modal {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 1000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.modal.hidden {
-    display: none;
-}
-
-.modal-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(0, 0, 0, 0.7);
-    backdrop-filter: blur(4px);
-}
-
-.modal-content {
-    position: relative;
-    background: var(--navy-800);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-lg);
-    width: 90%;
-    max-width: 800px;
-    max-height: 85vh;
-    overflow-y: auto;
-    z-index: 1001;
-    box-shadow: var(--shadow-lg);
-    animation: modalIn 0.3s ease;
-}
-
-.report-modal-content {
-    max-width: 700px;
-}
-
-@keyframes modalIn {
-    from { opacity: 0; transform: scale(0.95); }
-    to { opacity: 1; transform: scale(1); }
-}
-
-.modal-close {
-    position: absolute;
-    top: var(--space-md);
-    right: var(--space-md);
-    width: 32px;
-    height: 32px;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border-color);
-    background: var(--navy-700);
-    color: var(--text-secondary);
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 10;
-    transition: all var(--transition-fast);
-}
-
-.modal-close:hover {
-    border-color: var(--critical);
-    color: var(--critical);
-}
-
-.modal-body {
-    padding: var(--space-xl);
-}
-
-.modal-body .news-detail-header {
-    margin-bottom: var(--space-lg);
-    padding-bottom: var(--space-md);
-    border-bottom: 1px solid var(--border-color);
-}
-
-.modal-body .news-detail-header .detail-source {
-    display: flex;
-    align-items: center;
-    gap: var(--space-sm);
-    margin-bottom: var(--space-sm);
-}
-
-.modal-body .news-detail-header h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.3rem;
-    font-weight: 600;
-    line-height: 1.4;
-}
-
-.modal-body .detail-section {
-    margin-bottom: var(--space-lg);
-}
-
-.modal-body .detail-section h4 {
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--gold-400);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    margin-bottom: var(--space-sm);
-}
-
-.modal-body .detail-section p {
-    font-size: 0.9rem;
-    color: var(--text-secondary);
-    line-height: 1.7;
-}
-
-.modal-body .detail-impact-table {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-sm);
-}
-
-.modal-body .detail-impact-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: var(--space-sm) var(--space-md);
-    background: var(--navy-700);
-    border-radius: var(--radius-sm);
-}
-
-.modal-body .detail-impact-row .impact-label {
-    font-size: 0.8rem;
-    color: var(--text-muted);
-}
-
-.modal-body .detail-impact-row .impact-value {
-    font-size: 0.85rem;
-    font-weight: 600;
-}
-
-.modal-body .detail-score {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--space-md);
-    padding: var(--space-lg);
-    background: var(--navy-700);
-    border-radius: var(--radius-md);
-    margin-top: var(--space-lg);
-}
-
-.modal-body .detail-score .score-big {
-    font-size: 2.5rem;
-    font-weight: 700;
-    color: var(--gold-400);
-}
-
-.modal-body .detail-score .score-info {
-    text-align: left;
-}
-
-.modal-body .detail-score .score-info .score-label {
-    font-size: 0.75rem;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-
-.modal-body .detail-score .score-info .score-priority {
-    font-size: 1rem;
-    font-weight: 700;
-}
-
-/* Report Modal */
-.report-body {
-    padding: var(--space-xl);
-}
-
-.report-header {
-    text-align: center;
-    padding-bottom: var(--space-lg);
-    border-bottom: 2px solid var(--gold-500);
-    margin-bottom: var(--space-xl);
-}
-
-.report-header h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--gold-400);
-    margin-bottom: var(--space-xs);
-}
-
-.report-header .report-date {
-    font-size: 0.9rem;
-    color: var(--text-muted);
-}
-
-.report-section {
-    margin-bottom: var(--space-xl);
-}
-
-.report-section h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.1rem;
-    font-weight: 600;
-    color: var(--text-primary);
-    margin-bottom: var(--space-md);
-    padding-bottom: var(--space-sm);
-    border-bottom: 1px solid var(--border-color);
-    display: flex;
-    align-items: center;
-    gap: var(--space-sm);
-}
-
-.report-section h3 i {
-    color: var(--gold-500);
-}
-
-.report-section ol {
-    padding-left: var(--space-lg);
-}
-
-.report-section ol li {
-    font-size: 0.9rem;
-    color: var(--text-secondary);
-    line-height: 1.7;
-    margin-bottom: var(--space-sm);
-    padding-left: var(--space-sm);
-}
-
-.report-section p {
-    font-size: 0.9rem;
-    color: var(--text-secondary);
-    line-height: 1.7;
-}
-
-.report-footer {
-    text-align: center;
-    padding-top: var(--space-lg);
-    border-top: 1px solid var(--border-color);
-    margin-top: var(--space-xl);
-}
-
-.report-footer p {
-    font-size: 0.8rem;
-    color: var(--text-muted);
-}
-
-.report-footer .powered-by {
-    color: var(--gold-400);
-    font-weight: 600;
-    margin-top: var(--space-xs);
-}
-
-/* ============================================
-   LOADING OVERLAY
-   ============================================ */
-.loading-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: var(--navy-900);
-    z-index: 2000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.loading-overlay.hidden {
-    display: none;
-}
-
-.loading-content {
-    text-align: center;
-}
-
-.radar-animation {
-    width: 120px;
-    height: 120px;
-    position: relative;
-    margin: 0 auto var(--space-lg);
-}
-
-.radar-circle {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 100px;
-    height: 100px;
-    border: 2px solid var(--navy-600);
-    border-radius: 50%;
-}
-
-.radar-circle::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 60px;
-    height: 60px;
-    border: 1px solid var(--navy-500);
-    border-radius: 50%;
-}
-
-.radar-circle::after {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 20px;
-    height: 20px;
-    background: var(--gold-500);
-    border-radius: 50%;
-    opacity: 0.3;
-}
-
-.radar-sweep {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 50px;
-    height: 2px;
-    background: var(--gold-500);
-    transform-origin: left center;
-    animation: radarSweep 2s linear infinite;
-    box-shadow: 0 0 10px var(--gold-500);
-}
-
-@keyframes radarSweep {
-    from { transform: translate(0, -50%) rotate(0deg); }
-    to { transform: translate(0, -50%) rotate(360deg); }
-}
-
-.radar-dot {
-    position: absolute;
-    width: 6px;
-    height: 6px;
-    background: var(--gold-500);
-    border-radius: 50%;
-    opacity: 0;
-}
-
-.dot-1 {
-    top: 30%;
-    left: 60%;
-    animation: dotAppear 2s ease-in-out infinite;
-    animation-delay: 0.5s;
-}
-
-.dot-2 {
-    top: 60%;
-    left: 25%;
-    animation: dotAppear 2s ease-in-out infinite;
-    animation-delay: 1s;
-}
-
-.dot-3 {
-    top: 40%;
-    left: 40%;
-    animation: dotAppear 2s ease-in-out infinite;
-    animation-delay: 1.5s;
-}
-
-@keyframes dotAppear {
-    0%, 100% { opacity: 0; transform: scale(0.5); }
-    50% { opacity: 1; transform: scale(1); }
-}
-
-.loading-text {
-    font-size: 1.1rem;
-    font-weight: 600;
-    color: var(--text-primary);
-    margin-bottom: var(--space-xs);
-}
-
-.loading-subtext {
-    font-size: 0.85rem;
-    color: var(--text-muted);
-}
-
-/* ============================================
-   TOAST NOTIFICATIONS
-   ============================================ */
-.toast-container {
-    position: fixed;
-    bottom: var(--space-lg);
-    right: var(--space-lg);
-    z-index: 3000;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-sm);
-}
-
-.toast {
-    background: var(--navy-800);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-md);
-    padding: var(--space-md) var(--space-lg);
-    display: flex;
-    align-items: center;
-    gap: var(--space-sm);
-    box-shadow: var(--shadow-lg);
-    animation: toastIn 0.3s ease;
-    min-width: 280px;
-}
-
-.toast.success {
-    border-left: 3px solid var(--low);
-}
-
-.toast.error {
-    border-left: 3px solid var(--critical);
-}
-
-.toast.info {
-    border-left: 3px solid var(--gold-500);
-}
-
-.toast i {
-    font-size: 1rem;
-}
-
-.toast.success i { color: var(--low); }
-.toast.error i { color: var(--critical); }
-.toast.info i { color: var(--gold-500); }
-
-.toast-message {
-    font-size: 0.85rem;
-    color: var(--text-primary);
-    flex: 1;
-}
-
-@keyframes toastIn {
-    from { opacity: 0; transform: translateX(20px); }
-    to { opacity: 1; transform: translateX(0); }
-}
-
-@keyframes toastOut {
-    from { opacity: 1; transform: translateX(0); }
-    to { opacity: 0; transform: translateX(20px); }
-}
-
-/* ============================================
-   EMPTY STATE
-   ============================================ */
-.empty-state {
-    text-align: center;
-    padding: var(--space-2xl);
-    color: var(--text-muted);
-}
-
-.empty-state i {
-    font-size: 3rem;
-    margin-bottom: var(--space-md);
-    opacity: 0.5;
-}
-
-.empty-state h3 {
-    font-size: 1.1rem;
-    font-weight: 600;
-    color: var(--text-secondary);
-    margin-bottom: var(--space-xs);
-}
-
-.empty-state p {
-    font-size: 0.85rem;
-}
-
-/* ============================================
-   CATEGORY COLORS
-   ============================================ */
-.cat-politics { color: #e74c3c; }
-.cat-politics-bg { background: rgba(231, 76, 60, 0.1); color: #e74c3c; }
-.cat-economy { color: #f39c12; }
-.cat-economy-bg { background: rgba(243, 156, 18, 0.1); color: #f39c12; }
-.cat-business { color: #3498db; }
-.cat-business-bg { background: rgba(52, 152, 219, 0.1); color: #3498db; }
-.cat-health { color: #27ae60; }
-.cat-health-bg { background: rgba(39, 174, 96, 0.1); color: #27ae60; }
-.cat-technology { color: #9b59b6; }
-.cat-technology-bg { background: rgba(155, 89, 182, 0.1); color: #9b59b6; }
-.cat-science { color: #1abc9c; }
-.cat-science-bg { background: rgba(26, 188, 156, 0.1); color: #1abc9c; }
-.cat-entertainment { color: #e84393; }
-.cat-entertainment-bg { background: rgba(232, 67, 147, 0.1); color: #e84393; }
-.cat-sports { color: #00b894; }
-.cat-sports-bg { background: rgba(0, 184, 148, 0.1); color: #00b894; }
-
-/* ============================================
-   RESPONSIVE DESIGN
-   ============================================ */
-@media (max-width: 1024px) {
-    .news-grid {
-        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    }
-
-    .risk-overview {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .header-stats {
-        gap: var(--space-md);
-    }
-}
-
-@media (max-width: 768px) {
-    .app-header {
-        padding: 0 var(--space-md);
-        flex-wrap: wrap;
-        height: auto;
-        padding-top: var(--space-sm);
-        padding-bottom: var(--space-sm);
-    }
-
-    .header-center {
-        order: 3;
-        width: 100%;
-        justify-content: flex-start;
-        margin-top: var(--space-sm);
-    }
-
-    .header-stats {
-        gap: var(--space-md);
-        flex-wrap: wrap;
-    }
-
-    .nav-menu {
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        padding-bottom: var(--space-xs);
-    }
-
-    .app-main {
-        padding: var(--space-md);
-    }
-
-    .news-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .news-feed-item {
-        flex-direction: column;
-    }
-
-    .news-feed-item .feed-image {
-        width: 100%;
-        height: 160px;
-    }
-
-    .category-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .risk-overview {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .risk-analysis-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .news-impact-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .page-header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: var(--space-md);
-    }
-
-    .filter-bar {
-        width: 100%;
-    }
-
-    .modal-content {
-        width: 95%;
-        max-height: 90vh;
-    }
-
-    .briefing-item {
-        flex-direction: column;
-        gap: var(--space-sm);
-    }
-
-    .detail-impact-table {
-        grid-template-columns: 1fr !important;
-    }
-}
-
-@media (max-width: 480px) {
-    .logo-text h1 {
-        font-size: 0.9rem;
-    }
-
-    .logo-text .tagline {
-        font-size: 0.55rem;
-    }
-
-    .category-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .risk-overview {
-        grid-template-columns: 1fr;
-    }
-
-    .stat-item span {
-        display: none;
-    }
-}
-
-/* ============================================
-   UTILITY CLASSES
-   ============================================ */
-.hidden {
-    display: none !important;
-}
-
-.text-center {
-    text-align: center;
-}
-
-.mt-1 { margin-top: var(--space-xs); }
-.mt-2 { margin-top: var(--space-sm); }
-.mt-3 { margin-top: var(--space-md); }
-.mt-4 { margin-top: var(--space-lg); }
-
-.mb-1 { margin-bottom: var(--space-xs); }
-.mb-2 { margin-bottom: var(--space-sm); }
-.mb-3 { margin-bottom: var(--space-md); }
-.mb-4 { margin-bottom: var(--space-lg); }
-
+        :root {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-card: #1e293b;
+            --bg-hover: #334155;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --accent-glow: rgba(59, 130, 246, 0.3);
+            --border: #334155;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+            --radius: 12px;
+            --radius-sm: 8px;
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --bg-card: #ffffff;
+            --bg-hover: #f1f5f9;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
+            --accent: #2563eb;
+            --accent-hover: #1d4ed8;
+            --accent-glow: rgba(37, 99, 235, 0.2);
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        /* Header */
+        .header {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--accent), #8b5cf6);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: white;
+            font-size: 1.1rem;
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        .logo-text h1 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .logo-text span {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .header-stats {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .last-update {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .pulse {
+            width: 8px;
+            height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        /* Controls Bar */
+        .controls {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 73px;
+            z-index: 99;
+        }
+
+        .controls-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .control-group {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .btn:hover {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+        }
+
+        .btn.active {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        .btn-icon {
+            width: 16px;
+            height: 16px;
+        }
+
+        .filter-slider {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .filter-slider label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 120px;
+            height: 4px;
+            background: var(--border);
+            border-radius: 2px;
+            outline: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 16px;
+            height: 16px;
+            background: var(--accent);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        .score-display {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--accent);
+            min-width: 24px;
+        }
+
+        /* Main Content */
+        .main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.5rem;
+        }
+
+        .tab {
+            padding: 0.6rem 1.2rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: var(--text-muted);
+            position: relative;
+        }
+
+        .tab:hover {
+            color: var(--text-primary);
+            background: var(--bg-hover);
+        }
+
+        .tab.active {
+            color: var(--accent);
+            background: var(--accent-glow);
+        }
+
+        .tab-badge {
+            font-size: 0.7rem;
+            background: var(--accent);
+            color: white;
+            padding: 0.1rem 0.4rem;
+            border-radius: 10px;
+            margin-left: 0.4rem;
+        }
+
+        /* News Grid */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .news-grid.compact {
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1rem;
+        }
+
+        .news-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.25rem;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .news-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), #8b5cf6);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .news-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--accent);
+        }
+
+        .news-card:hover::before {
+            opacity: 1;
+        }
+
+        .news-card.hidden {
+            display: none;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.75rem;
+        }
+
+        .source-tag {
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            background: var(--bg-hover);
+            color: var(--text-secondary);
+        }
+
+        .impact-score {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .impact-score.high { color: var(--danger); }
+        .impact-score.medium { color: var(--warning); }
+        .impact-score.low { color: var(--success); }
+
+        .news-title {
+            font-size: 1rem;
+            font-weight: 600;
+            line-height: 1.4;
+            margin-bottom: 0.75rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .news-title a {
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .news-title a:hover {
+            color: var(--accent);
+        }
+
+        .news-summary {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            margin-bottom: 1rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .news-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .news-date {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .action-btn {
+            padding: 0.3rem 0.6rem;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .action-btn:hover {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+        }
+
+        .action-btn.saved {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        /* Loading State */
+        .loading-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 2rem;
+            gap: 1rem;
+        }
+
+        .spinner {
+            width: 48px;
+            height: 48px;
+            border: 3px solid var(--border);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .loading-subtext {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+        /* Error State */
+        .error-container {
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .error-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .error-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .error-message {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-muted);
+        }
+
+        .empty-state svg {
+            width: 64px;
+            height: 64px;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        /* Toast */
+        .toast-container {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .toast {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 0.875rem 1.25rem;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            animation: slideIn 0.3s ease;
+            min-width: 280px;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .toast.success { border-left: 3px solid var(--success); }
+        .toast.error { border-left: 3px solid var(--danger); }
+        .toast.info { border-left: 3px solid var(--accent); }
+
+        /* Progress Bar */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), #8b5cf6);
+            z-index: 1001;
+            transition: width 0.3s;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .header-stats {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .controls-content {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .control-group {
+                justify-content: space-between;
+            }
+
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .main {
+                padding: 1rem;
+            }
+
+            .tabs {
+                overflow-x: auto;
+                flex-wrap: nowrap;
+                -webkit-overflow-scrolling: touch;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-muted);
+        }
+
+        /* Animations */
+        .fade-in {
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
     </style>
+<base target="_blank">
 </head>
-<body>
-    <div id="app">
-        <!-- Header -->
-        <header class="app-header">
-            <div class="header-left">
-                <div class="logo">
-                    <i class="fas fa-radar"></i>
-                    <div class="logo-text">
-                        <h1>FORISA NEWS INTELLIGENCE</h1>
-                        <span class="tagline">Executive Information Radar</span>
-                    </div>
-                </div>
-            </div>
-            <div class="header-center">
-                <div class="header-stats">
-                    <div class="stat-item">
-                        <i class="fas fa-calendar-day"></i>
-                        <span id="current-date">--</span>
-                    </div>
-                    <div class="stat-item">
-                        <i class="fas fa-clock"></i>
-                        <span id="last-update">--</span>
-                    </div>
-                    <div class="stat-item">
-                        <i class="fas fa-newspaper"></i>
-                        <span id="total-news">0 articles</span>
-                    </div>
-                    <div class="stat-item critical">
-                        <i class="fas fa-exclamation-triangle"></i>
-                        <span id="critical-news">0 critical</span>
-                    </div>
-                </div>
-            </div>
-            <div class="header-right">
-                <button class="btn-icon" id="search-toggle" title="Search">
-                    <i class="fas fa-search"></i>
-                </button>
-                <button class="btn-icon" id="theme-toggle" title="Toggle Dark Mode">
-                    <i class="fas fa-moon"></i>
-                </button>
-                <button class="btn-icon" id="refresh-btn" title="Refresh Feeds">
-                    <i class="fas fa-sync-alt"></i>
-                </button>
-            </div>
-        </header>
+<body data-theme="dark">
+    <div class="progress-bar" id="progressBar" style="width: 0%"></div>
 
-        <!-- Search Bar -->
-        <div id="search-bar" class="search-bar hidden">
-            <div class="search-container">
-                <i class="fas fa-search"></i>
-                <input type="text" id="search-input" placeholder="Search news, topics, or keywords...">
-                <button id="search-close"><i class="fas fa-times"></i></button>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">FN</div>
+                <div class="logo-text">
+                    <h1>FORISA NEWS INTELLIGENCE</h1>
+                    <span>Executive Information Radar</span>
+                </div>
+            </div>
+            <div class="header-stats">
+                <div class="stat-item">
+                    <div class="stat-value" id="totalArticles">0</div>
+                    <div class="stat-label">Articles</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="highImpact">0</div>
+                    <div class="stat-label">High Impact</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="savedCount">0</div>
+                    <div class="stat-label">Saved</div>
+                </div>
+                <div class="last-update">
+                    <div class="pulse"></div>
+                    <span id="lastUpdate">Waiting for update...</span>
+                </div>
             </div>
         </div>
+    </header>
 
-        <!-- Navigation -->
-        <nav class="app-nav">
-            <ul class="nav-menu">
-                <li class="nav-item active" data-page="dashboard">
-                    <i class="fas fa-chart-line"></i>
-                    <span>Dashboard</span>
-                </li>
-                <li class="nav-item" data-page="newsfeed">
-                    <i class="fas fa-newspaper"></i>
-                    <span>News Feed</span>
-                </li>
-                <li class="nav-item" data-page="intelligence">
-                    <i class="fas fa-brain"></i>
-                    <span>Intelligence</span>
-                </li>
-                <li class="nav-item" data-page="risk">
-                    <i class="fas fa-shield-alt"></i>
-                    <span>Risk Radar</span>
-                </li>
-                <li class="nav-item" data-page="saved">
-                    <i class="fas fa-bookmark"></i>
-                    <span>Saved</span>
-                </li>
-                <li class="nav-item" data-page="settings">
-                    <i class="fas fa-cog"></i>
-                    <span>Settings</span>
-                </li>
-            </ul>
-        </nav>
-
-        <!-- Main Content -->
-        <main class="app-main">
-            <!-- Loading Overlay -->
-            <div id="loading-overlay" class="loading-overlay hidden">
-                <div class="loading-content">
-                    <div class="radar-animation">
-                        <div class="radar-circle"></div>
-                        <div class="radar-sweep"></div>
-                        <div class="radar-dot dot-1"></div>
-                        <div class="radar-dot dot-2"></div>
-                        <div class="radar-dot dot-3"></div>
-                    </div>
-                    <p class="loading-text">Scanning intelligence feeds...</p>
-                    <p class="loading-subtext">Analyzing global signals</p>
-                </div>
+    <div class="controls">
+        <div class="controls-content">
+            <div class="control-group">
+                <button class="btn" id="refreshBtn" onclick="manualRefresh()">
+                    <svg class="btn-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                    </svg>
+                    Refresh
+                </button>
+                <button class="btn" id="themeBtn" onclick="toggleTheme()">
+                    <svg class="btn-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                    </svg>
+                    <span id="themeLabel">Dark</span>
+                </button>
+                <button class="btn" id="compactBtn" onclick="toggleCompact()">
+                    <svg class="btn-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                    Compact
+                </button>
             </div>
-
-            <!-- DASHBOARD -->
-            <section id="page-dashboard" class="page active">
-                <div class="page-header">
-                    <h2><i class="fas fa-chart-line"></i> Executive Dashboard</h2>
-                    <button class="btn-primary" id="generate-report-btn">
-                        <i class="fas fa-file-alt"></i> Generate Daily Report
-                    </button>
+            <div class="control-group">
+                <div class="filter-slider">
+                    <label>Min Impact</label>
+                    <input type="range" id="impactFilter" min="0" max="100" value="0" oninput="filterByImpact(this.value)">
+                    <span class="score-display" id="impactValue">0</span>
                 </div>
-                <div class="executive-briefing">
-                    <div class="briefing-header">
-                        <i class="fas fa-star"></i>
-                        <h3>Today's Executive Brief</h3>
-                        <span class="briefing-count">Top 10 Most Important</span>
-                    </div>
-                    <div id="executive-brief-list" class="briefing-list"></div>
-                </div>
-                <div class="category-overview">
-                    <h3><i class="fas fa-th-large"></i> Intelligence by Category</h3>
-                    <div id="category-grid" class="category-grid"></div>
-                </div>
-                <div class="critical-section">
-                    <h3><i class="fas fa-exclamation-circle"></i> Critical Intelligence</h3>
-                    <div id="critical-news-list" class="news-grid"></div>
-                </div>
-            </section>
-
-            <!-- NEWS FEED -->
-            <section id="page-newsfeed" class="page">
-                <div class="page-header">
-                    <h2><i class="fas fa-newspaper"></i> News Feed</h2>
-                    <div class="filter-bar">
-                        <div class="filter-group">
-                            <label>Category</label>
-                            <select id="filter-category">
-                                <option value="all">All Categories</option>
-                                <option value="politics">Politics</option>
-                                <option value="economy">Economy</option>
-                                <option value="business">Business</option>
-                                <option value="health">Health</option>
-                                <option value="technology">Technology</option>
-                                <option value="science">Science</option>
-                                <option value="entertainment">Entertainment</option>
-                                <option value="sports">Sports</option>
-                            </select>
-                        </div>
-                        <div class="filter-group">
-                            <label>Source</label>
-                            <select id="filter-source">
-                                <option value="all">All Sources</option>
-                                <option value="BBC">BBC News</option>
-                                <option value="CNN">CNN</option>
-                                <option value="Reuters">Reuters</option>
-                                <option value="AP">Associated Press</option>
-                                <option value="Kompas">Kompas</option>
-                                <option value="Tempo">Tempo</option>
-                                <option value="Antara">Antara News</option>
-                                <option value="CNBC Indonesia">CNBC Indonesia</option>
-                                <option value="TechCrunch">TechCrunch</option>
-                                <option value="MIT">MIT Technology Review</option>
-                                <option value="ESPN">ESPN</option>
-                            </select>
-                        </div>
-                        <div class="filter-group">
-                            <label>Time</label>
-                            <select id="filter-time">
-                                <option value="today">Today</option>
-                                <option value="24h">Last 24 Hours</option>
-                                <option value="week">This Week</option>
-                            </select>
-                        </div>
-                        <button class="btn-secondary" id="clear-filters">
-                            <i class="fas fa-times"></i> Clear
-                        </button>
-                    </div>
-                </div>
-                <div id="news-feed-list" class="news-feed-list"></div>
-                <div class="load-more">
-                    <button class="btn-outline" id="load-more-btn">Load More Articles</button>
-                </div>
-            </section>
-
-            <!-- INTELLIGENCE -->
-            <section id="page-intelligence" class="page">
-                <div class="page-header">
-                    <h2><i class="fas fa-brain"></i> Intelligence Report</h2>
-                </div>
-                <div id="intelligence-content" class="intelligence-content"></div>
-            </section>
-
-            <!-- RISK RADAR -->
-            <section id="page-risk" class="page">
-                <div class="page-header">
-                    <h2><i class="fas fa-shield-alt"></i> Risk Radar</h2>
-                    <span class="page-subtitle">Governance, Risk & Compliance Analysis</span>
-                </div>
-                <div id="risk-content" class="risk-content"></div>
-            </section>
-
-            <!-- SAVED -->
-            <section id="page-saved" class="page">
-                <div class="page-header">
-                    <h2><i class="fas fa-bookmark"></i> Saved Intelligence</h2>
-                </div>
-                <div id="saved-news-list" class="news-feed-list">
-                    <div class="empty-state">
-                        <i class="fas fa-bookmark"></i>
-                        <h3>No Saved Articles</h3>
-                        <p>Bookmark important articles to review them later.</p>
-                    </div>
-                </div>
-            </section>
-
-            <!-- SETTINGS -->
-            <section id="page-settings" class="page">
-                <div class="page-header">
-                    <h2><i class="fas fa-cog"></i> Settings</h2>
-                </div>
-                <div class="settings-content">
-                    <div class="settings-card">
-                        <h3><i class="fas fa-palette"></i> Appearance</h3>
-                        <div class="setting-item">
-                            <div class="setting-info">
-                                <label>Dark Mode</label>
-                                <span>Toggle between light and dark themes</span>
-                            </div>
-                            <label class="toggle-switch">
-                                <input type="checkbox" id="setting-dark-mode">
-                                <span class="toggle-slider"></span>
-                            </label>
-                        </div>
-                        <div class="setting-item">
-                            <div class="setting-info">
-                                <label>Compact View</label>
-                                <span>Show more articles per screen</span>
-                            </div>
-                            <label class="toggle-switch">
-                                <input type="checkbox" id="setting-compact">
-                                <span class="toggle-slider"></span>
-                            </label>
-                        </div>
-                    </div>
-                    <div class="settings-card">
-                        <h3><i class="fas fa-rss"></i> Feed Settings</h3>
-                        <div class="setting-item">
-                            <div class="setting-info">
-                                <label>Auto Refresh</label>
-                                <span>Automatically refresh feeds every 30 minutes</span>
-                            </div>
-                            <label class="toggle-switch">
-                                <input type="checkbox" id="setting-auto-refresh" checked>
-                                <span class="toggle-slider"></span>
-                            </label>
-                        </div>
-                        <div class="setting-item">
-                            <div class="setting-info">
-                                <label>Refresh Interval</label>
-                                <span>How often to check for new articles</span>
-                            </div>
-                            <select id="setting-refresh-interval">
-                                <option value="15">15 minutes</option>
-                                <option value="30" selected>30 minutes</option>
-                                <option value="60">1 hour</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="settings-card">
-                        <h3><i class="fas fa-filter"></i> Content Filters</h3>
-                        <div class="setting-item">
-                            <div class="setting-info">
-                                <label>Minimum Impact Score</label>
-                                <span>Only show articles with score above threshold</span>
-                            </div>
-                            <input type="range" id="setting-min-score" min="0" max="100" value="0" class="range-slider">
-                            <span id="min-score-value">0</span>
-                        </div>
-                    </div>
-                    <div class="settings-card">
-                        <h3><i class="fas fa-database"></i> Data Management</h3>
-                        <div class="setting-item">
-                            <div class="setting-info">
-                                <label>Clear Saved Articles</label>
-                                <span>Remove all bookmarked articles</span>
-                            </div>
-                            <button class="btn-danger" id="clear-saved-btn">
-                                <i class="fas fa-trash"></i> Clear All
-                            </button>
-                        </div>
-                        <div class="setting-item">
-                            <div class="setting-info">
-                                <label>Reset Application</label>
-                                <span>Clear all data and restore defaults</span>
-                            </div>
-                            <button class="btn-danger" id="reset-app-btn">
-                                <i class="fas fa-undo"></i> Reset
-                            </button>
-                        </div>
-                    </div>
-                    <div class="settings-card about-card">
-                        <h3><i class="fas fa-info-circle"></i> About</h3>
-                        <div class="about-info">
-                            <div class="about-logo">
-                                <i class="fas fa-radar"></i>
-                                <div>
-                                    <h4>FORISA NEWS INTELLIGENCE</h4>
-                                    <span>Version 1.0</span>
-                                </div>
-                            </div>
-                            <p>Executive Intelligence Dashboard for business leaders, investors, and professionals.</p>
-                            <p class="powered-by">Powered by <strong>FORISA IMPACT</strong></p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-        </main>
-
-        <!-- News Detail Modal -->
-        <div id="news-modal" class="modal hidden">
-            <div class="modal-overlay"></div>
-            <div class="modal-content">
-                <button class="modal-close"><i class="fas fa-times"></i></button>
-                <div id="modal-body" class="modal-body"></div>
             </div>
         </div>
-
-        <!-- Daily Report Modal -->
-        <div id="report-modal" class="modal hidden">
-            <div class="modal-overlay"></div>
-            <div class="modal-content report-modal-content">
-                <button class="modal-close"><i class="fas fa-times"></i></button>
-                <div id="report-body" class="report-body"></div>
-            </div>
-        </div>
-
-        <!-- Toast Notifications -->
-        <div id="toast-container" class="toast-container"></div>
     </div>
 
+    <main class="main">
+        <div class="tabs">
+            <div class="tab active" onclick="switchTab('all')">
+                All Feeds
+                <span class="tab-badge" id="allCount">0</span>
+            </div>
+            <div class="tab" onclick="switchTab('saved')">
+                Saved
+                <span class="tab-badge" id="savedTabCount">0</span>
+            </div>
+            <div class="tab" onclick="switchTab('high')">
+                High Impact
+                <span class="tab-badge" id="highTabCount">0</span>
+            </div>
+            <div class="tab" onclick="switchTab('business')">
+                Business
+                <span class="tab-badge" id="businessCount">0</span>
+            </div>
+            <div class="tab" onclick="switchTab('tech')">
+                Tech
+                <span class="tab-badge" id="techCount">0</span>
+            </div>
+        </div>
+
+        <div id="content">
+            <div class="loading-container" id="loadingState">
+                <div class="spinner"></div>
+                <div class="loading-text">Fetching intelligence feeds...</div>
+                <div class="loading-subtext" id="loadingFeed">Initializing...</div>
+            </div>
+        </div>
+    </main>
+
+    <div class="toast-container" id="toastContainer"></div>
+
     <script>
-/* ============================================
-   FORISA NEWS INTELLIGENCE
-   Main Application Controller
-   Version 1.0
-   ============================================ */
-
-(function() {
-    'use strict';
-
-    // ============================================
-    // APP STATE
-    // ============================================
-    const AppState = {
-        currentPage: 'dashboard',
-        articles: [],
-        savedArticles: JSON.parse(localStorage.getItem('forisa_saved') || '[]'),
-        settings: JSON.parse(localStorage.getItem('forisa_settings') || JSON.stringify({
-            darkMode: true,
-            compactView: false,
-            autoRefresh: true,
-            refreshInterval: 30,
-            minScore: 0
-        })),
-        filters: {
-            category: 'all',
-            source: 'all',
-            time: 'today',
-            search: ''
-        },
-        isLoading: false,
-        lastUpdate: null
-    };
-
-    // ============================================
-    // DOM ELEMENTS
-    // ============================================
-    const DOM = {
-        currentDate: document.getElementById('current-date'),
-        lastUpdate: document.getElementById('last-update'),
-        totalNews: document.getElementById('total-news'),
-        criticalNews: document.getElementById('critical-news'),
-        searchToggle: document.getElementById('search-toggle'),
-        searchBar: document.getElementById('search-bar'),
-        searchInput: document.getElementById('search-input'),
-        searchClose: document.getElementById('search-close'),
-        themeToggle: document.getElementById('theme-toggle'),
-        refreshBtn: document.getElementById('refresh-btn'),
-        navItems: document.querySelectorAll('.nav-item'),
-        pages: document.querySelectorAll('.page'),
-        executiveBriefList: document.getElementById('executive-brief-list'),
-        categoryGrid: document.getElementById('category-grid'),
-        criticalNewsList: document.getElementById('critical-news-list'),
-        generateReportBtn: document.getElementById('generate-report-btn'),
-        newsFeedList: document.getElementById('news-feed-list'),
-        filterCategory: document.getElementById('filter-category'),
-        filterSource: document.getElementById('filter-source'),
-        filterTime: document.getElementById('filter-time'),
-        clearFilters: document.getElementById('clear-filters'),
-        loadMoreBtn: document.getElementById('load-more-btn'),
-        intelligenceContent: document.getElementById('intelligence-content'),
-        riskContent: document.getElementById('risk-content'),
-        savedNewsList: document.getElementById('saved-news-list'),
-        settingDarkMode: document.getElementById('setting-dark-mode'),
-        settingCompact: document.getElementById('setting-compact'),
-        settingAutoRefresh: document.getElementById('setting-auto-refresh'),
-        settingRefreshInterval: document.getElementById('setting-refresh-interval'),
-        settingMinScore: document.getElementById('setting-min-score'),
-        minScoreValue: document.getElementById('min-score-value'),
-        clearSavedBtn: document.getElementById('clear-saved-btn'),
-        resetAppBtn: document.getElementById('reset-app-btn'),
-        newsModal: document.getElementById('news-modal'),
-        modalBody: document.getElementById('modal-body'),
-        reportModal: document.getElementById('report-modal'),
-        reportBody: document.getElementById('report-body'),
-        modalCloseBtns: document.querySelectorAll('.modal-close, .modal-overlay'),
-        loadingOverlay: document.getElementById('loading-overlay'),
-        toastContainer: document.getElementById('toast-container')
-    };
-
-    // ============================================
-    // CATEGORY CONFIG
-    // ============================================
-    const Categories = {
-        politics: { icon: 'fa-landmark', label: 'Politics', color: '#e74c3c' },
-        economy: { icon: 'fa-chart-line', label: 'Economy', color: '#f39c12' },
-        business: { icon: 'fa-briefcase', label: 'Business', color: '#3498db' },
-        health: { icon: 'fa-heartbeat', label: 'Health', color: '#27ae60' },
-        technology: { icon: 'fa-microchip', label: 'Technology', color: '#9b59b6' },
-        science: { icon: 'fa-flask', label: 'Science', color: '#1abc9c' },
-        entertainment: { icon: 'fa-film', label: 'Entertainment', color: '#e84393' },
-        sports: { icon: 'fa-futbol', label: 'Sports', color: '#00b894' }
-    };
-
-    // ============================================
-    // UTILITY FUNCTIONS
-    // ============================================
-    function formatDate(date) {
-        const d = new Date(date);
-        return d.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
-    }
-
-    function formatTime(date) {
-        const d = new Date(date);
-        return d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
-    }
-
-    function timeAgo(date) {
-        const now = new Date();
-        const then = new Date(date);
-        const diff = Math.floor((now - then) / 1000);
-        if (diff < 60) return 'Just now';
-        if (diff < 3600) return Math.floor(diff / 60) + 'm ago';
-        if (diff < 86400) return Math.floor(diff / 3600) + 'h ago';
-        return Math.floor(diff / 86400) + 'd ago';
-    }
-
-    function getCategoryClass(category) {
-        return 'cat-' + category.toLowerCase() + '-bg';
-    }
-
-    function getCategoryIcon(category) {
-        return Categories[category.toLowerCase()]?.icon || 'fa-circle';
-    }
-
-    function getCategoryLabel(category) {
-        return Categories[category.toLowerCase()]?.label || category;
-    }
-
-    function getPriorityClass(score) {
-        if (score >= 85) return 'critical';
-        if (score >= 70) return 'high';
-        if (score >= 50) return 'medium';
-        return 'low';
-    }
-
-    function getPriorityLabel(score) {
-        if (score >= 85) return 'Critical';
-        if (score >= 70) return 'High';
-        if (score >= 50) return 'Medium';
-        return 'Low';
-    }
-
-    function escapeHtml(text) {
-        const div = document.createElement('div');
-        div.textContent = text;
-        return div.innerHTML;
-    }
-
-    function showToast(message, type) {
-        const toast = document.createElement('div');
-        toast.className = 'toast ' + (type || 'info');
-        const icons = { success: 'fa-check-circle', error: 'fa-exclamation-circle', info: 'fa-info-circle' };
-        toast.innerHTML = '<i class="fas ' + icons[type || 'info'] + '"></i><span class="toast-message">' + escapeHtml(message) + '</span>';
-        DOM.toastContainer.appendChild(toast);
-        setTimeout(function() {
-            toast.style.animation = 'toastOut 0.3s ease forwards';
-            setTimeout(function() { toast.remove(); }, 300);
-        }, 3000);
-    }
-
-    function showLoading() {
-        AppState.isLoading = true;
-        DOM.loadingOverlay.classList.remove('hidden');
-    }
-
-    function hideLoading() {
-        AppState.isLoading = false;
-        DOM.loadingOverlay.classList.add('hidden');
-    }
-
-    function navigateTo(page) {
-        AppState.currentPage = page;
-        DOM.navItems.forEach(function(item) {
-            item.classList.toggle('active', item.dataset.page === page);
-        });
-        DOM.pages.forEach(function(p) {
-            p.classList.toggle('active', p.id === 'page-' + page);
-        });
-        if (page === 'dashboard') renderDashboard();
-        if (page === 'newsfeed') renderNewsFeed();
-        if (page === 'intelligence') renderIntelligence();
-        if (page === 'risk') renderRiskRadar();
-        if (page === 'saved') renderSavedNews();
-        window.scrollTo(0, 0);
-    }
-
-    function toggleTheme() {
-        AppState.settings.darkMode = !AppState.settings.darkMode;
-        document.documentElement.setAttribute('data-theme', AppState.settings.darkMode ? 'dark' : 'light');
-        DOM.themeToggle.innerHTML = AppState.settings.darkMode ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
-        DOM.settingDarkMode.checked = AppState.settings.darkMode;
-        saveSettings();
-    }
-
-    function applyTheme() {
-        document.documentElement.setAttribute('data-theme', AppState.settings.darkMode ? 'dark' : 'light');
-        DOM.themeToggle.innerHTML = AppState.settings.darkMode ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
-    }
-
-    function saveSettings() {
-        localStorage.setItem('forisa_settings', JSON.stringify(AppState.settings));
-    }
-
-    function loadSettings() {
-        DOM.settingDarkMode.checked = AppState.settings.darkMode;
-        DOM.settingCompact.checked = AppState.settings.compactView;
-        DOM.settingAutoRefresh.checked = AppState.settings.autoRefresh;
-        DOM.settingRefreshInterval.value = AppState.settings.refreshInterval;
-        DOM.settingMinScore.value = AppState.settings.minScore;
-        DOM.minScoreValue.textContent = AppState.settings.minScore;
-    }
-
-    function toggleSave(articleId) {
-        const index = AppState.savedArticles.indexOf(articleId);
-        if (index > -1) {
-            AppState.savedArticles.splice(index, 1);
-            showToast('Article removed from saved', 'info');
-        } else {
-            AppState.savedArticles.push(articleId);
-            showToast('Article saved for later', 'success');
-        }
-        localStorage.setItem('forisa_saved', JSON.stringify(AppState.savedArticles));
-        if (AppState.currentPage === 'saved') renderSavedNews();
-        else if (AppState.currentPage === 'newsfeed') renderNewsFeed();
-        else if (AppState.currentPage === 'dashboard') renderDashboard();
-    }
-
-    function isSaved(articleId) {
-        return AppState.savedArticles.indexOf(articleId) > -1;
-    }
-
-    function renderNewsCard(article, isFeed) {
-        var priorityClass = getPriorityClass(article.impactScore);
-        var priorityLabel = getPriorityLabel(article.impactScore);
-        var saved = isSaved(article.id);
-        var categoryClass = getCategoryClass(article.category);
-
-        if (isFeed) {
-            return '<div class="news-feed-item" data-id="' + article.id + '">' +
-                '<div class="feed-image"><i class="fas ' + getCategoryIcon(article.category) + '"></i></div>' +
-                '<div class="feed-content">' +
-                '<div class="feed-header">' +
-                '<span class="feed-source">' + escapeHtml(article.source) + '</span>' +
-                '<span class="feed-category ' + categoryClass + '">' + escapeHtml(getCategoryLabel(article.category)) + '</span>' +
-                '<span class="feed-time">' + timeAgo(article.publishedAt) + '</span>' +
-                '</div>' +
-                '<h3>' + escapeHtml(article.headline) + '</h3>' +
-                '<p class="feed-summary">' + escapeHtml(article.summary) + '</p>' +
-                '<div class="feed-footer">' +
-                '<span class="score-badge">' + article.impactScore + '/100</span>' +
-                '<span class="priority-badge ' + priorityClass + '">' + priorityLabel + '</span>' +
-                '<div class="news-actions">' +
-                '<button class="save-btn ' + (saved ? 'saved' : '') + '" data-id="' + article.id + '" title="' + (saved ? 'Unsave' : 'Save') + '">' +
-                '<i class="fas ' + (saved ? 'fa-bookmark' : 'fa-bookmark-o') + '"></i></button>' +
-                '<button class="share-btn" data-id="' + article.id + '" title="Share"><i class="fas fa-share-alt"></i></button>' +
-                '</div>' +
-                '</div>' +
-                '</div>' +
-                '</div>';
-        }
-
-        return '<div class="news-card ' + priorityClass + '" data-id="' + article.id + '">' +
-            '<div class="news-card-header">' +
-            '<div class="news-source">' +
-            '<div class="news-source-info">' +
-            '<span class="source-badge">' + escapeHtml(article.source) + '</span>' +
-            '<span class="feed-category ' + categoryClass + '">' + escapeHtml(getCategoryLabel(article.category)) + '</span>' +
-            '</div>' +
-            '<span class="news-time">' + timeAgo(article.publishedAt) + '</span>' +
-            '</div>' +
-            '<h3>' + escapeHtml(article.headline) + '</h3>' +
-            '</div>' +
-            '<div class="news-card-body">' +
-            '<p class="news-summary">' + escapeHtml(article.summary) + '</p>' +
-            '<div class="news-insight">' +
-            '<div class="news-insight-label">Key Insight</div>' +
-            '<p>' + escapeHtml(article.keyInsight) + '</p>' +
-            '</div>' +
-            '<div class="news-impact-grid">' +
-            '<div class="impact-cell"><div class="impact-cell-label">Business</div><div class="impact-cell-value ' + article.businessImpact.toLowerCase() + '">' + article.businessImpact + '</div></div>' +
-            '<div class="impact-cell"><div class="impact-cell-label">Economic</div><div class="impact-cell-value ' + article.economicImpact.toLowerCase() + '">' + article.economicImpact + '</div></div>' +
-            '<div class="impact-cell"><div class="impact-cell-label">Governance</div><div class="impact-cell-value ' + article.governanceImpact.toLowerCase() + '">' + article.governanceImpact + '</div></div>' +
-            '</div>' +
-            '</div>' +
-            '<div class="news-card-footer">' +
-            '<div class="score-display"><span class="score-value">' + article.impactScore + '</span><span class="score-label">/100 Impact</span></div>' +
-            '<span class="priority-badge ' + priorityClass + '">' + priorityLabel + '</span>' +
-            '<div class="news-actions">' +
-            '<button class="save-btn ' + (saved ? 'saved' : '') + '" data-id="' + article.id + '" title="' + (saved ? 'Unsave' : 'Save') + '">' +
-            '<i class="fas ' + (saved ? 'fa-bookmark' : 'fa-bookmark-o') + '"></i></button>' +
-            '<button class="share-btn" data-id="' + article.id + '" title="Share"><i class="fas fa-share-alt"></i></button>' +
-            '</div>' +
-            '</div>' +
-            '</div>';
-    }
-
-    function renderDashboard() {
-        var topArticles = AppState.articles.slice().sort(function(a, b) { return b.impactScore - a.impactScore; }).slice(0, 10);
-
-        DOM.executiveBriefList.innerHTML = topArticles.map(function(article, index) {
-            var rankClass = index === 0 ? 'rank-1' : index === 1 ? 'rank-2' : index === 2 ? 'rank-3' : 'rank-other';
-            var priorityClass = getPriorityClass(article.impactScore);
-            var catClass = getCategoryClass(article.category);
-            return '<div class="briefing-item" data-id="' + article.id + '">' +
-                '<div class="briefing-rank ' + rankClass + '">#' + (index + 1) + '</div>' +
-                '<div class="briefing-content">' +
-                '<h4>' + escapeHtml(article.headline) + '</h4>' +
-                '<div class="briefing-meta">' +
-                '<span class="source">' + escapeHtml(article.source) + '</span>' +
-                '<span class="category-tag ' + catClass + '">' + escapeHtml(getCategoryLabel(article.category)) + '</span>' +
-                '<span>' + timeAgo(article.publishedAt) + '</span>' +
-                '</div>' +
-                '<div class="briefing-impact">' +
-                '<span class="impact-badge ' + priorityClass + '">' + getPriorityLabel(article.impactScore) + '</span>' +
-                '<span class="score-badge">' + article.impactScore + '/100</span>' +
-                '</div>' +
-                '</div>' +
-                '</div>';
-        }).join('');
-
-        var categoryCounts = {};
-        AppState.articles.forEach(function(a) {
-            categoryCounts[a.category] = (categoryCounts[a.category] || 0) + 1;
-        });
-
-        DOM.categoryGrid.innerHTML = Object.keys(Categories).map(function(cat) {
-            var count = categoryCounts[cat] || 0;
-            var catConfig = Categories[cat];
-            return '<div class="category-card" data-category="' + cat + '">' +
-                '<div class="category-icon" style="background: ' + catConfig.color + '15; color: ' + catConfig.color + ';">' +
-                '<i class="fas ' + catConfig.icon + '"></i></div>' +
-                '<h4>' + catConfig.label + '</h4>' +
-                '<span class="category-count">' + count + ' articles</span>' +
-                '<div class="category-trend up"><i class="fas fa-arrow-up"></i> Active</div>' +
-                '</div>';
-        }).join('');
-
-        var criticalArticles = AppState.articles.filter(function(a) { return a.impactScore >= 85; }).slice(0, 6);
-        DOM.criticalNewsList.innerHTML = criticalArticles.length > 0 
-            ? criticalArticles.map(function(a) { return renderNewsCard(a); }).join('')
-            : '<div class="empty-state"><i class="fas fa-check-circle"></i><h3>No Critical News</h3><p>No critical-level intelligence detected at this time.</p></div>';
-
-        attachCardListeners();
-    }
-
-    var feedOffset = 0;
-    var feedLimit = 20;
-
-    function renderNewsFeed() {
-        var filtered = AppState.articles.slice();
-
-        if (AppState.filters.category !== 'all') {
-            filtered = filtered.filter(function(a) { return a.category.toLowerCase() === AppState.filters.category; });
-        }
-        if (AppState.filters.source !== 'all') {
-            filtered = filtered.filter(function(a) { return a.source === AppState.filters.source; });
-        }
-        if (AppState.filters.search) {
-            var search = AppState.filters.search.toLowerCase();
-            filtered = filtered.filter(function(a) {
-                return a.headline.toLowerCase().includes(search) || 
-                    a.summary.toLowerCase().includes(search) ||
-                    a.category.toLowerCase().includes(search);
-            });
-        }
-        filtered = filtered.filter(function(a) { return a.impactScore >= AppState.settings.minScore; });
-        filtered.sort(function(a, b) { return new Date(b.publishedAt) - new Date(a.publishedAt); });
-
-        var display = filtered.slice(0, feedOffset + feedLimit);
-
-        DOM.newsFeedList.innerHTML = display.length > 0
-            ? display.map(function(a) { return renderNewsCard(a, true); }).join('')
-            : '<div class="empty-state"><i class="fas fa-search"></i><h3>No Articles Found</h3><p>Try adjusting your filters or search terms.</p></div>';
-
-        DOM.loadMoreBtn.style.display = display.length < filtered.length ? 'inline-flex' : 'none';
-
-        attachCardListeners();
-    }
-
-    function renderIntelligence() {
-        var sections = [
-            { title: 'Top Stories', icon: 'fa-star', key: 'topStories' },
-            { title: 'Economic Signals', icon: 'fa-chart-line', key: 'economy' },
-            { title: 'Business Environment', icon: 'fa-briefcase', key: 'business' },
-            { title: 'Technology Trends', icon: 'fa-microchip', key: 'technology' },
-            { title: 'Political Landscape', icon: 'fa-landmark', key: 'politics' },
-            { title: 'Global Risk Assessment', icon: 'fa-globe', key: 'risk' }
-        ];
-
-        var byCategory = {};
-        AppState.articles.forEach(function(a) {
-            if (!byCategory[a.category]) byCategory[a.category] = [];
-            byCategory[a.category].push(a);
-        });
-
-        DOM.intelligenceContent.innerHTML = sections.map(function(section) {
-            var articles = [];
-            if (section.key === 'topStories') {
-                articles = AppState.articles.slice().sort(function(a, b) { return b.impactScore - a.impactScore; }).slice(0, 5);
-            } else {
-                articles = (byCategory[section.key] || []).slice(0, 5);
+        // ============================================
+        // CONFIGURATION
+        // ============================================
+        const CONFIG = {
+            REFRESH_INTERVAL: 30 * 60 * 1000, // 30 minutes
+            RSS_TIMEOUT: 15000, // 15 seconds per feed
+            MAX_ARTICLES_PER_FEED: 10,
+            API_ENDPOINTS: [
+                'https://api.rss2json.com/v1/api.json?rss_url=',
+                'https://api.allorigins.win/raw?url='
+            ],
+            FEEDS: {
+                business: [
+                    { name: 'BBC Business', url: 'https://feeds.bbci.co.uk/news/business/rss.xml', category: 'business' },
+                    { name: 'Reuters', url: 'https://www.reutersagency.com/feed/?taxonomy=markets&post_type=reuters-best', category: 'business' },
+                    { name: 'CNN Money', url: 'https://rss.cnn.com/rss/money_news_international.rss', category: 'business' },
+                    { name: 'Financial Times', url: 'https://www.ft.com/?format=rss', category: 'business' },
+                    { name: 'CNBC', url: 'https://www.cnbc.com/id/100003114/device/rss/rss.html', category: 'business' },
+                    { name: 'The Guardian Business', url: 'https://www.theguardian.com/uk/business/rss', category: 'business' }
+                ],
+                tech: [
+                    { name: 'TechCrunch', url: 'https://techcrunch.com/feed/', category: 'tech' },
+                    { name: 'The Verge', url: 'https://www.theverge.com/rss/index.xml', category: 'tech' },
+                    { name: 'Ars Technica', url: 'https://feeds.arstechnica.com/arstechnica/index', category: 'tech' },
+                    { name: 'Wired', url: 'https://www.wired.com/feed/rss', category: 'tech' }
+                ],
+                news: [
+                    { name: 'BBC World', url: 'https://feeds.bbci.co.uk/news/world/rss.xml', category: 'news' },
+                    { name: 'Reuters World', url: 'https://www.reutersagency.com/feed/?taxonomy=top-news&post_type=reuters-best', category: 'news' },
+                    { name: 'Al Jazeera', url: 'https://www.aljazeera.com/xml/rss/all.xml', category: 'news' }
+                ]
             }
+        };
 
-            return '<div class="intel-section">' +
-                '<div class="intel-section-header">' +
-                '<i class="fas ' + section.icon + '"></i>' +
-                '<h3>' + section.title + '</h3>' +
-                '</div>' +
-                '<div class="intel-section-body">' +
-                (articles.length > 0 ? articles.map(function(a) {
-                    return '<div class="intel-item" data-id="' + a.id + '">' +
-                    '<h4>' + escapeHtml(a.headline) + '</h4>' +
-                    '<p>' + escapeHtml(a.keyInsight) + '</p>' +
-                    '<div class="intel-meta">' +
-                    '<span>' + escapeHtml(a.source) + '</span>' +
-                    '<span class="score-badge">' + a.impactScore + '/100</span>' +
-                    '<span>' + timeAgo(a.publishedAt) + '</span>' +
-                    '</div>' +
-                    '</div>';
-                }).join('') : '<p style="color: var(--text-muted); padding: var(--space-md);">No intelligence available in this category.</p>') +
-                '</div>' +
-                '</div>';
-        }).join('');
+        // ============================================
+        // STATE
+        // ============================================
+        let state = {
+            articles: [],
+            savedArticles: JSON.parse(localStorage.getItem('forisa_saved') || '[]'),
+            currentTab: 'all',
+            minImpact: 0,
+            isCompact: false,
+            isRefreshing: false,
+            lastFetch: null
+        };
 
-        attachCardListeners();
-    }
+        // ============================================
+        // IMPACT SCORING ENGINE
+        // ============================================
+        const IMPACT_KEYWORDS = {
+            high: ['breakthrough', 'crisis', 'collapse', 'surge', 'crash', 'war', 'emergency', 'exclusive', 'major', 'significant', 'massive', 'historic', 'unprecedented', 'shock', 'outbreak', 'scandal', 'billion', 'trillion', 'merger', 'acquisition', 'bankruptcy', 'recession', 'inflation', 'federal reserve', 'central bank', 'ipo', 'sanctions'],
+            medium: ['growth', 'decline', 'rise', 'fall', 'report', 'study', 'launch', 'partnership', 'deal', 'investment', 'funding', 'earnings', 'revenue', 'profit', 'loss', 'market', 'stock', 'trade', 'policy', 'regulation', 'election', 'vote', 'agreement', 'contract']
+        };
 
-    function renderRiskRadar() {
-        var criticalCount = AppState.articles.filter(function(a) { return a.impactScore >= 85; }).length;
-        var highCount = AppState.articles.filter(function(a) { return a.impactScore >= 70 && a.impactScore < 85; }).length;
-        var mediumCount = AppState.articles.filter(function(a) { return a.impactScore >= 50 && a.impactScore < 70; }).length;
-        var lowCount = AppState.articles.filter(function(a) { return a.impactScore < 50; }).length;
+        function calculateImpact(article) {
+            const text = (article.title + ' ' + (article.description || '')).toLowerCase();
+            let score = 50; // base score
 
-        var riskArticles = AppState.articles.filter(function(a) { return a.impactScore >= 50; }).sort(function(a, b) { return b.impactScore - a.impactScore; });
+            // Keyword analysis
+            IMPACT_KEYWORDS.high.forEach(kw => {
+                if (text.includes(kw)) score += 15;
+            });
+            IMPACT_KEYWORDS.medium.forEach(kw => {
+                if (text.includes(kw)) score += 5;
+            });
 
-        DOM.riskContent.innerHTML = 
-            '<div class="risk-overview">' +
-            '<div class="risk-metric-card"><div class="metric-value critical">' + criticalCount + '</div><div class="metric-label">Critical Risks</div></div>' +
-            '<div class="risk-metric-card"><div class="metric-value high">' + highCount + '</div><div class="metric-label">High Risks</div></div>' +
-            '<div class="risk-metric-card"><div class="metric-value medium">' + mediumCount + '</div><div class="metric-label">Medium Risks</div></div>' +
-            '<div class="risk-metric-card"><div class="metric-value low">' + lowCount + '</div><div class="metric-label">Low Risks</div></div>' +
-            '</div>' +
-            '<div class="risk-items-container">' +
-            '<h3 style="font-family: Playfair Display, serif; margin-bottom: var(--space-md);">' +
-            '<i class="fas fa-list" style="color: var(--gold-500); margin-right: var(--space-sm);"></i>' +
-            'Risk Analysis Detail</h3>' +
-            (riskArticles.length > 0 ? riskArticles.slice(0, 20).map(function(a) {
-                var priorityClass = getPriorityClass(a.impactScore);
-                return '<div class="risk-item" data-id="' + a.id + '">' +
-                    '<div class="risk-item-header">' +
-                    '<h4>' + escapeHtml(a.headline) + '</h4>' +
-                    '<span class="risk-level-badge ' + priorityClass + '">' + getPriorityLabel(a.impactScore) + '</span>' +
-                    '</div>' +
-                    '<div class="risk-analysis-grid">' +
-                    '<div class="risk-analysis-cell"><div class="risk-analysis-cell-label">Governance Impact</div><div class="risk-analysis-cell-value ' + a.governanceImpact.toLowerCase() + '">' + a.governanceImpact + '</div></div>' +
-                    '<div class="risk-analysis-cell"><div class="risk-analysis-cell-label">Compliance Impact</div><div class="risk-analysis-cell-value ' + a.complianceImpact.toLowerCase() + '">' + a.complianceImpact + '</div></div>' +
-                    '<div class="risk-analysis-cell"><div class="risk-analysis-cell-label">Operational Impact</div><div class="risk-analysis-cell-value ' + a.operationalImpact.toLowerCase() + '">' + a.operationalImpact + '</div></div>' +
-                    '</div>' +
-                    '<div class="risk-recommendation">' +
-                    '<div class="risk-recommendation-label">Recommended Attention</div>' +
-                    '<p>' + escapeHtml(a.recommendedAttention) + '</p>' +
-                    '</div>' +
-                    '</div>';
-            }).join('') : '<div class="empty-state"><i class="fas fa-shield-alt"></i><h3>No Risk Items</h3><p>No significant risks detected at this time.</p></div>') +
-            '</div>';
+            // Recency bonus (articles within 6 hours get bonus)
+            const hoursAgo = (Date.now() - new Date(article.pubDate)) / (1000 * 60 * 60);
+            if (hoursAgo < 6) score += 10;
+            else if (hoursAgo < 24) score += 5;
 
-        attachCardListeners();
-    }
+            // Source credibility bonus
+            const premiumSources = ['reuters', 'bloomberg', 'financial times', 'wall street journal', 'bbc'];
+            if (premiumSources.some(s => article.source?.toLowerCase().includes(s))) score += 5;
 
-    function renderSavedNews() {
-        var saved = AppState.articles.filter(function(a) { return AppState.savedArticles.indexOf(a.id) > -1; });
-
-        if (saved.length === 0) {
-            DOM.savedNewsList.innerHTML = '<div class="empty-state"><i class="fas fa-bookmark"></i><h3>No Saved Articles</h3><p>Bookmark important articles to review them later.</p></div>';
-            return;
+            return Math.min(100, Math.max(0, Math.round(score)));
         }
 
-        DOM.savedNewsList.innerHTML = saved.map(function(a) { return renderNewsCard(a, true); }).join('');
-        attachCardListeners();
-    }
-
-    function openNewsModal(articleId) {
-        var article = AppState.articles.find(function(a) { return a.id === articleId; });
-        if (!article) return;
-
-        var priorityClass = getPriorityClass(article.impactScore);
-        var priorityLabel = getPriorityLabel(article.impactScore);
-        var categoryClass = getCategoryClass(article.category);
-
-        DOM.modalBody.innerHTML = 
-            '<div class="news-detail-header">' +
-            '<div class="detail-source">' +
-            '<span class="source-badge">' + escapeHtml(article.source) + '</span>' +
-            '<span class="feed-category ' + categoryClass + '">' + escapeHtml(getCategoryLabel(article.category)) + '</span>' +
-            '<span style="color: var(--text-muted); font-size: 0.8rem;">' + formatDate(article.publishedAt) + ' &bull; ' + formatTime(article.publishedAt) + '</span>' +
-            '</div>' +
-            '<h2>' + escapeHtml(article.headline) + '</h2>' +
-            '</div>' +
-            '<div class="detail-section"><h4>Summary</h4><p>' + escapeHtml(article.summary) + '</p></div>' +
-            '<div class="detail-section"><h4>Key Insight</h4><p>' + escapeHtml(article.keyInsight) + '</p></div>' +
-            '<div class="detail-section"><h4>Executive Perspective</h4><p>' + escapeHtml(article.executivePerspective) + '</p></div>' +
-            '<div class="detail-section"><h4>Impact Analysis</h4>' +
-            '<div class="detail-impact-table">' +
-            '<div class="detail-impact-row"><span class="impact-label">Business Impact</span><span class="impact-value ' + article.businessImpact.toLowerCase() + '">' + article.businessImpact + '</span></div>' +
-            '<div class="detail-impact-row"><span class="impact-label">Economic Impact</span><span class="impact-value ' + article.economicImpact.toLowerCase() + '">' + article.economicImpact + '</span></div>' +
-            '<div class="detail-impact-row"><span class="impact-label">Governance Impact</span><span class="impact-value ' + article.governanceImpact.toLowerCase() + '">' + article.governanceImpact + '</span></div>' +
-            '<div class="detail-impact-row"><span class="impact-label">Compliance Impact</span><span class="impact-value ' + article.complianceImpact.toLowerCase() + '">' + article.complianceImpact + '</span></div>' +
-            '<div class="detail-impact-row"><span class="impact-label">Operational Impact</span><span class="impact-value ' + article.operationalImpact.toLowerCase() + '">' + article.operationalImpact + '</span></div>' +
-            '<div class="detail-impact-row"><span class="impact-label">Risk Level</span><span class="impact-value ' + article.riskLevel.toLowerCase() + '">' + article.riskLevel + '</span></div>' +
-            '</div></div>' +
-            '<div class="detail-section"><h4>Recommended Attention</h4><p>' + escapeHtml(article.recommendedAttention) + '</p></div>' +
-            '<div class="detail-score">' +
-            '<span class="score-big">' + article.impactScore + '</span>' +
-            '<div class="score-info">' +
-            '<div class="score-label">FORISA Impact Score</div>' +
-            '<div class="score-priority ' + priorityClass + '">' + priorityLabel + ' Priority</div>' +
-            '</div></div>';
-
-        DOM.newsModal.classList.remove('hidden');
-        document.body.style.overflow = 'hidden';
-    }
-
-    function closeModals() {
-        DOM.newsModal.classList.add('hidden');
-        DOM.reportModal.classList.add('hidden');
-        document.body.style.overflow = '';
-    }
-
-    function generateDailyReport() {
-        var topStories = AppState.articles.slice().sort(function(a, b) { return b.impactScore - a.impactScore; }).slice(0, 5);
-        var economic = AppState.articles.filter(function(a) { return a.category === 'economy'; }).slice(0, 3);
-        var business = AppState.articles.filter(function(a) { return a.category === 'business'; }).slice(0, 3);
-        var tech = AppState.articles.filter(function(a) { return a.category === 'technology'; }).slice(0, 3);
-        var politics = AppState.articles.filter(function(a) { return a.category === 'politics'; }).slice(0, 3);
-
-        function generateSection(title, icon, articles) {
-            if (articles.length === 0) return '';
-            return '<div class="report-section">' +
-                '<h3><i class="fas ' + icon + '"></i>' + title + '</h3>' +
-                '<ol>' + articles.map(function(a) {
-                    return '<li>' + escapeHtml(a.headline) + ' — ' + escapeHtml(a.keyInsight) + '</li>';
-                }).join('') + '</ol></div>';
+        function getImpactClass(score) {
+            if (score >= 75) return 'high';
+            if (score >= 50) return 'medium';
+            return 'low';
         }
 
-        DOM.reportBody.innerHTML = 
-            '<div class="report-header">' +
-            '<h2>FORISA DAILY INTELLIGENCE REPORT</h2>' +
-            '<span class="report-date">' + formatDate(new Date()) + '</span>' +
-            '</div>' +
-            generateSection('Top Stories', 'fa-star', topStories) +
-            generateSection('Economic Signals', 'fa-chart-line', economic) +
-            generateSection('Business Environment', 'fa-briefcase', business) +
-            generateSection('Technology Trends', 'fa-microchip', tech) +
-            generateSection('Political Landscape', 'fa-landmark', politics) +
-            '<div class="report-section">' +
-            '<h3><i class="fas fa-lightbulb"></i>Executive Recommendation</h3>' +
-            '<p>Monitor high-impact developments in ' + 
-            (topStories[0] ? getCategoryLabel(topStories[0].category) : 'key sectors') + 
-            '. Review risk assessments for governance and compliance implications. Stay informed on market-moving events.</p>' +
-            '</div>' +
-            '<div class="report-footer">' +
-            '<p>FORISA NEWS INTELLIGENCE &mdash; Executive Information Radar</p>' +
-            '<p class="powered-by">Powered by FORISA IMPACT</p>' +
-            '</div>';
-
-        DOM.reportModal.classList.remove('hidden');
-        document.body.style.overflow = 'hidden';
-    }
-
-    function attachCardListeners() {
-        document.querySelectorAll('.news-card, .briefing-item, .intel-item, .risk-item').forEach(function(card) {
-            card.addEventListener('click', function(e) {
-                if (e.target.closest('.news-actions') || e.target.closest('.save-btn') || e.target.closest('.share-btn')) return;
-                var id = card.dataset.id;
-                if (id) openNewsModal(id);
-            });
-        });
-
-        document.querySelectorAll('.news-feed-item').forEach(function(item) {
-            item.addEventListener('click', function(e) {
-                if (e.target.closest('.news-actions') || e.target.closest('.save-btn') || e.target.closest('.share-btn')) return;
-                var id = item.dataset.id;
-                if (id) openNewsModal(id);
-            });
-        });
-
-        document.querySelectorAll('.save-btn').forEach(function(btn) {
-            btn.addEventListener('click', function(e) {
-                e.stopPropagation();
-                toggleSave(btn.dataset.id);
-            });
-        });
-
-        document.querySelectorAll('.share-btn').forEach(function(btn) {
-            btn.addEventListener('click', function(e) {
-                e.stopPropagation();
-                var article = AppState.articles.find(function(a) { return a.id === btn.dataset.id; });
-                if (article) {
-                    navigator.clipboard.writeText(article.headline + ' — ' + article.source).then(function() {
-                        showToast('Headline copied to clipboard', 'success');
-                    });
-                }
-            });
-        });
-
-        document.querySelectorAll('.category-card').forEach(function(card) {
-            card.addEventListener('click', function() {
-                AppState.filters.category = card.dataset.category;
-                DOM.filterCategory.value = card.dataset.category;
-                navigateTo('newsfeed');
-            });
-        });
-    }
-
-    function initEventListeners() {
-        DOM.navItems.forEach(function(item) {
-            item.addEventListener('click', function() { navigateTo(item.dataset.page); });
-        });
-
-        DOM.searchToggle.addEventListener('click', function() {
-            DOM.searchBar.classList.toggle('hidden');
-            if (!DOM.searchBar.classList.contains('hidden')) DOM.searchInput.focus();
-        });
-
-        DOM.searchClose.addEventListener('click', function() {
-            DOM.searchBar.classList.add('hidden');
-            AppState.filters.search = '';
-            DOM.searchInput.value = '';
-            if (AppState.currentPage === 'newsfeed') renderNewsFeed();
-        });
-
-        DOM.searchInput.addEventListener('input', function(e) {
-            AppState.filters.search = e.target.value;
-            if (AppState.currentPage === 'newsfeed') renderNewsFeed();
-        });
-
-        DOM.themeToggle.addEventListener('click', toggleTheme);
-
-        DOM.refreshBtn.addEventListener('click', function() {
-            showToast('Refreshing feeds...', 'info');
-            loadNewsData();
-        });
-
-        DOM.filterCategory.addEventListener('change', function(e) {
-            AppState.filters.category = e.target.value;
-            feedOffset = 0;
-            renderNewsFeed();
-        });
-
-        DOM.filterSource.addEventListener('change', function(e) {
-            AppState.filters.source = e.target.value;
-            feedOffset = 0;
-            renderNewsFeed();
-        });
-
-        DOM.filterTime.addEventListener('change', function(e) {
-            AppState.filters.time = e.target.value;
-            feedOffset = 0;
-            renderNewsFeed();
-        });
-
-        DOM.clearFilters.addEventListener('click', function() {
-            AppState.filters = { category: 'all', source: 'all', time: 'today', search: '' };
-            DOM.filterCategory.value = 'all';
-            DOM.filterSource.value = 'all';
-            DOM.filterTime.value = 'today';
-            DOM.searchInput.value = '';
-            feedOffset = 0;
-            renderNewsFeed();
-            showToast('Filters cleared', 'info');
-        });
-
-        DOM.loadMoreBtn.addEventListener('click', function() {
-            feedOffset += feedLimit;
-            renderNewsFeed();
-        });
-
-        DOM.generateReportBtn.addEventListener('click', generateDailyReport);
-
-        DOM.modalCloseBtns.forEach(function(btn) {
-            btn.addEventListener('click', closeModals);
-        });
-
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') closeModals();
-        });
-
-        DOM.settingDarkMode.addEventListener('change', function(e) {
-            AppState.settings.darkMode = e.target.checked;
-            applyTheme();
-            saveSettings();
-        });
-
-        DOM.settingCompact.addEventListener('change', function(e) {
-            AppState.settings.compactView = e.target.checked;
-            saveSettings();
-            showToast('Compact view ' + (e.target.checked ? 'enabled' : 'disabled'), 'info');
-        });
-
-        DOM.settingAutoRefresh.addEventListener('change', function(e) {
-            AppState.settings.autoRefresh = e.target.checked;
-            saveSettings();
-        });
-
-        DOM.settingRefreshInterval.addEventListener('change', function(e) {
-            AppState.settings.refreshInterval = parseInt(e.target.value);
-            saveSettings();
-        });
-
-        DOM.settingMinScore.addEventListener('input', function(e) {
-            AppState.settings.minScore = parseInt(e.target.value);
-            DOM.minScoreValue.textContent = e.target.value;
-            saveSettings();
-            if (AppState.currentPage === 'newsfeed') renderNewsFeed();
-        });
-
-        DOM.clearSavedBtn.addEventListener('click', function() {
-            if (confirm('Are you sure you want to clear all saved articles?')) {
-                AppState.savedArticles = [];
-                localStorage.setItem('forisa_saved', '[]');
-                showToast('All saved articles cleared', 'info');
-                if (AppState.currentPage === 'saved') renderSavedNews();
-            }
-        });
-
-        DOM.resetAppBtn.addEventListener('click', function() {
-            if (confirm('Are you sure you want to reset all settings and data?')) {
-                localStorage.removeItem('forisa_settings');
-                localStorage.removeItem('forisa_saved');
-                AppState.settings = { darkMode: true, compactView: false, autoRefresh: true, refreshInterval: 30, minScore: 0 };
-                AppState.savedArticles = [];
-                loadSettings();
-                applyTheme();
-                showToast('Application reset to defaults', 'info');
-            }
-        });
-    }
-
-    async function loadNewsData() {
-        showLoading();
-        try {
-            var data = [];
+        // ============================================
+        // RSS FETCHING
+        // ============================================
+        async function fetchWithTimeout(url, timeout = CONFIG.RSS_TIMEOUT) {
+            const controller = new AbortController();
+            const id = setTimeout(() => controller.abort(), timeout);
             try {
-                var response = await fetch('data/news.json');
-                if (response.ok) data = await response.json();
-            } catch (e) {
-                console.log('Could not load news.json, using fallback data');
+                const response = await fetch(url, { signal: controller.signal });
+                clearTimeout(id);
+                return response;
+            } catch (error) {
+                clearTimeout(id);
+                throw error;
+            }
+        }
+
+        async function fetchRSS(feed, apiIndex = 0) {
+            const apis = CONFIG.API_ENDPOINTS;
+            const apiUrl = apis[apiIndex % apis.length] + encodeURIComponent(feed.url);
+
+            try {
+                const response = await fetchWithTimeout(apiUrl);
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+                const data = await response.json();
+
+                if (data.status !== 'ok' && !data.items) {
+                    throw new Error('Invalid RSS response');
+                }
+
+                const items = data.items || [];
+                return items.slice(0, CONFIG.MAX_ARTICLES_PER_FEED).map(item => ({
+                    id: btoa(item.link || item.title).replace(/[^a-zA-Z0-9]/g, '').substring(0, 16),
+                    title: item.title,
+                    link: item.link,
+                    description: item.description || item.contentSnippet || '',
+                    pubDate: new Date(item.pubDate || item.published || Date.now()).toISOString(),
+                    source: feed.name,
+                    category: feed.category,
+                    author: item.author || '',
+                    thumbnail: item.thumbnail || item.enclosure?.link || ''
+                }));
+            } catch (error) {
+                if (apiIndex < apis.length - 1) {
+                    return fetchRSS(feed, apiIndex + 1);
+                }
+                console.warn(`Failed to fetch ${feed.name}:`, error.message);
+                return [];
+            }
+        }
+
+        async function fetchAllFeeds() {
+            if (state.isRefreshing) return;
+            state.isRefreshing = true;
+
+            const progressBar = document.getElementById('progressBar');
+            progressBar.style.width = '10%';
+
+            const allFeeds = [...CONFIG.FEEDS.business, ...CONFIG.FEEDS.tech, ...CONFIG.FEEDS.news];
+            const allArticles = [];
+            let completed = 0;
+
+            // Update loading text
+            const loadingFeed = document.getElementById('loadingFeed');
+
+            for (const feed of allFeeds) {
+                loadingFeed.textContent = `Fetching ${feed.name}...`;
+                try {
+                    const articles = await fetchRSS(feed);
+                    allArticles.push(...articles);
+                } catch (e) {
+                    console.error(e);
+                }
+                completed++;
+                progressBar.style.width = `${10 + (completed / allFeeds.length) * 80}%`;
             }
 
-            if (data.length === 0) data = generateFallbackData();
+            // Deduplicate by link
+            const seen = new Set();
+            const unique = allArticles.filter(a => {
+                if (seen.has(a.link)) return false;
+                seen.add(a.link);
+                return true;
+            });
 
-            AppState.articles = data;
-            AppState.lastUpdate = new Date();
+            // Calculate impact scores
+            unique.forEach(article => {
+                article.impact = calculateImpact(article);
+            });
 
-            updateHeaderStats();
-            renderDashboard();
+            // Sort by date (newest first)
+            unique.sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate));
 
-            hideLoading();
-            showToast('Feeds loaded successfully', 'success');
-        } catch (error) {
-            console.error('Error loading news:', error);
-            AppState.articles = generateFallbackData();
-            AppState.lastUpdate = new Date();
-            updateHeaderStats();
-            renderDashboard();
-            hideLoading();
-            showToast('Using offline data', 'info');
+            state.articles = unique;
+            state.lastFetch = new Date();
+            state.isRefreshing = false;
+
+            progressBar.style.width = '100%';
+            setTimeout(() => { progressBar.style.width = '0%'; }, 500);
+
+            updateUI();
+            showToast(`Loaded ${unique.length} articles from ${allFeeds.length} sources`, 'success');
         }
-    }
 
-    function updateHeaderStats() {
-        DOM.currentDate.textContent = formatDate(new Date());
-        DOM.lastUpdate.textContent = AppState.lastUpdate ? formatTime(AppState.lastUpdate) : '--';
-        DOM.totalNews.textContent = AppState.articles.length + ' articles';
-        var critical = AppState.articles.filter(function(a) { return a.impactScore >= 85; }).length;
-        DOM.criticalNews.textContent = critical + ' critical';
-    }
+        // ============================================
+        // UI RENDERING
+        // ============================================
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            const now = new Date();
+            const diff = (now - date) / 1000;
 
-    function generateFallbackData() {
-        var headlines = [
-            { h: 'Indonesia Central Bank Holds Interest Rate at 6.25%', c: 'economy', s: 'CNBC Indonesia', sc: 88 },
-            { h: 'Global Tech Giants Announce Major AI Investment Plans', c: 'technology', s: 'TechCrunch', sc: 85 },
-            { h: 'New Government Regulation on Digital Economy Takes Effect', c: 'politics', s: 'Antara', sc: 82 },
-            { h: 'Stock Markets Rally as Inflation Data Shows Cooling', c: 'economy', s: 'Reuters', sc: 80 },
-            { h: 'Major Cybersecurity Breach Affects Fortune 500 Companies', c: 'technology', s: 'MIT', sc: 90 },
-            { h: 'Indonesia Launches New Infrastructure Development Program', c: 'business', s: 'Kompas', sc: 75 },
-            { h: 'WHO Issues New Health Guidelines for Emerging Virus Strain', c: 'health', s: 'BBC', sc: 78 },
-            { h: 'Climate Summit Reaches Historic Agreement on Emissions', c: 'science', s: 'AP', sc: 83 },
-            { h: 'Startup Ecosystem in Southeast Asia Sees Record Funding', c: 'business', s: 'TechCrunch', sc: 72 },
-            { h: 'New Labor Law Amendments Spark Nationwide Discussion', c: 'politics', s: 'Tempo', sc: 76 },
-            { h: 'Federal Reserve Signals Potential Rate Cuts in Coming Months', c: 'economy', s: 'CNN', sc: 87 },
-            { h: 'Breakthrough in Quantum Computing Announced by Research Team', c: 'science', s: 'MIT', sc: 74 },
-            { h: 'Major Oil Discovery Reported in Indonesian Waters', c: 'business', s: 'Reuters', sc: 79 },
-            { h: 'New Data Privacy Law Compliance Deadline Approaches', c: 'politics', s: 'Tempo', sc: 81 },
-            { h: 'Global Supply Chain Disruptions Ease as Trade Routes Normalize', c: 'economy', s: 'BBC', sc: 71 },
-            { h: 'Tech Startup Unicorn Files for IPO on Global Exchange', c: 'business', s: 'CNN', sc: 73 },
-            { h: 'Revolutionary Cancer Treatment Shows Promising Trial Results', c: 'health', s: 'AP', sc: 86 },
-            { h: 'Indonesia Strengthens Bilateral Trade Agreements with ASEAN', c: 'economy', s: 'Antara', sc: 77 },
-            { h: 'New Environmental Protection Standards for Manufacturing', c: 'science', s: 'Kompas', sc: 70 },
-            { h: 'Artificial Intelligence Regulation Framework Proposed', c: 'technology', s: 'Reuters', sc: 84 },
-            { h: 'Olympic Games 2024 Opening Ceremony Sets New Viewership Records', c: 'sports', s: 'ESPN', sc: 65 },
-            { h: 'Streaming Platform Reports Record Quarterly Revenue', c: 'entertainment', s: 'CNN', sc: 62 },
-            { h: 'New Renewable Energy Project Receives International Funding', c: 'science', s: 'BBC', sc: 69 },
-            { h: 'Indonesian Rupiah Strengthens Against Major Currencies', c: 'economy', s: 'CNBC Indonesia', sc: 68 },
-            { h: 'Major Retail Chain Announces Expansion into Southeast Asia', c: 'business', s: 'Reuters', sc: 66 },
-            { h: 'New Vaccine Development Shows 95% Efficacy in Phase 3 Trials', c: 'health', s: 'AP', sc: 85 },
-            { h: 'Government Announces Tax Incentives for Green Technology', c: 'politics', s: 'Kompas', sc: 72 },
-            { h: 'Semiconductor Shortage Shows Signs of Resolution', c: 'technology', s: 'TechCrunch', sc: 75 },
-            { h: 'Archaeological Discovery Rewrites Ancient History Understanding', c: 'science', s: 'BBC', sc: 60 },
-            { h: 'Boxing Championship Match Ends in Stunning Upset', c: 'sports', s: 'ESPN', sc: 58 }
-        ];
+            if (diff < 60) return 'Just now';
+            if (diff < 3600) return `${Math.floor(diff / 60)}m ago`;
+            if (diff < 86400) return `${Math.floor(diff / 3600)}h ago`;
+            if (diff < 604800) return `${Math.floor(diff / 86400)}d ago`;
+            return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+        }
 
-        var summaries = [
-            'Key stakeholders are closely monitoring developments as the situation continues to evolve. Market analysts suggest this could have significant implications for the broader economic landscape.',
-            'The announcement has generated considerable interest among industry observers and investors alike. Experts believe this represents a strategic shift that could reshape competitive dynamics.',
-            'Officials confirmed that implementation will proceed as planned, with full compliance expected within the designated timeframe. Industry groups have expressed mixed reactions to the new requirements.',
-            'Analysts note that this development aligns with broader market trends and could signal a turning point for the sector. Investors are advised to monitor subsequent announcements closely.',
-            'The situation remains fluid as authorities work to contain the impact. Preliminary assessments suggest coordinated response efforts are already underway to mitigate potential damage.'
-        ];
+        function stripHtml(html) {
+            const tmp = document.createElement('div');
+            tmp.innerHTML = html;
+            return tmp.textContent || tmp.innerText || '';
+        }
 
-        var insights = [
-            'This development could significantly alter the competitive landscape and create new opportunities for early movers.',
-            'Market participants should prepare for potential volatility as the implications of this news ripple through connected sectors.',
-            'The strategic importance of this announcement extends beyond immediate stakeholders to affect broader industry standards.',
-            'Regulatory implications may require organizations to review compliance frameworks and operational procedures.',
-            'Long-term implications suggest a fundamental shift in how the market approaches this segment.'
-        ];
+        function isSaved(id) {
+            return state.savedArticles.includes(id);
+        }
 
-        var perspectives = [
-            'Executives should assess portfolio exposure and consider strategic repositioning to capitalize on emerging opportunities.',
-            'Leadership teams are advised to convene risk assessment discussions and evaluate operational contingency plans.',
-            'This development warrants attention from C-suite executives as it may influence strategic planning cycles.',
-            'Organizations should review their current positioning relative to these market dynamics.',
-            'Board-level discussion is recommended to align strategic response with organizational objectives.'
-        ];
+        function toggleSave(id, event) {
+            if (event) event.stopPropagation();
 
-        var impacts = ['Low', 'Medium', 'High', 'Critical'];
-        var attentions = [
-            'Legal Department, Compliance Team, Executive Management',
-            'Risk Management, Operations Team, Strategy Division',
-            'Finance Department, Investor Relations, Board of Directors',
-            'HR Department, Legal Counsel, Senior Leadership',
-            'IT Security, Compliance Officer, C-Suite Executives',
-            'Procurement Team, Supply Chain Management, CFO Office'
-        ];
+            const index = state.savedArticles.indexOf(id);
+            if (index > -1) {
+                state.savedArticles.splice(index, 1);
+                showToast('Article removed from saved', 'info');
+            } else {
+                state.savedArticles.push(id);
+                showToast('Article saved for later', 'success');
+            }
 
-        return headlines.map(function(item, i) {
-            var now = new Date();
-            var hoursAgo = Math.floor(Math.random() * 48);
-            var publishedAt = new Date(now.getTime() - hoursAgo * 3600000);
-            var score = item.sc || Math.floor(Math.random() * 40) + 50;
-            var impactLevel = score >= 85 ? 'Critical' : score >= 70 ? 'High' : score >= 50 ? 'Medium' : 'Low';
+            localStorage.setItem('forisa_saved', JSON.stringify(state.savedArticles));
+            updateUI();
+        }
 
-            return {
-                id: 'article-' + i,
-                headline: item.h,
-                source: item.s,
-                category: item.c,
-                publishedAt: publishedAt.toISOString(),
-                summary: summaries[Math.floor(Math.random() * summaries.length)],
-                keyInsight: insights[Math.floor(Math.random() * insights.length)],
-                executivePerspective: perspectives[Math.floor(Math.random() * perspectives.length)],
-                businessImpact: impacts[Math.floor(Math.random() * impacts.length)],
-                economicImpact: impacts[Math.floor(Math.random() * impacts.length)],
-                governanceImpact: impacts[Math.floor(Math.random() * impacts.length)],
-                complianceImpact: impacts[Math.floor(Math.random() * impacts.length)],
-                operationalImpact: impacts[Math.floor(Math.random() * impacts.length)],
-                riskLevel: impactLevel,
-                impactScore: score,
-                recommendedAttention: attentions[Math.floor(Math.random() * attentions.length)]
+        function getFilteredArticles() {
+            let filtered = state.articles;
+
+            // Tab filter
+            if (state.currentTab === 'saved') {
+                filtered = filtered.filter(a => isSaved(a.id));
+            } else if (state.currentTab === 'high') {
+                filtered = filtered.filter(a => a.impact >= 75);
+            } else if (state.currentTab === 'business') {
+                filtered = filtered.filter(a => a.category === 'business');
+            } else if (state.currentTab === 'tech') {
+                filtered = filtered.filter(a => a.category === 'tech');
+            }
+
+            // Impact filter
+            filtered = filtered.filter(a => a.impact >= state.minImpact);
+
+            return filtered;
+        }
+
+        function renderArticles() {
+            const container = document.getElementById('content');
+            const filtered = getFilteredArticles();
+
+            if (state.articles.length === 0 && state.isRefreshing) {
+                return; // Still loading
+            }
+
+            if (state.articles.length === 0) {
+                container.innerHTML = `
+                    <div class="error-container">
+                        <div class="error-icon">📡</div>
+                        <div class="error-title">No Data Available</div>
+                        <div class="error-message">Unable to fetch news feeds. This may be due to API rate limits or network issues. Please try again later.</div>
+                        <button class="btn active" onclick="manualRefresh()">Try Again</button>
+                    </div>
+                `;
+                return;
+            }
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+                        </svg>
+                        <p>No articles match your current filters.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const gridClass = state.isCompact ? 'news-grid compact' : 'news-grid';
+            let html = `<div class="${gridClass}">`;
+
+            filtered.forEach((article, index) => {
+                const impactClass = getImpactClass(article.impact);
+                const saved = isSaved(article.id);
+                const summary = stripHtml(article.description).substring(0, 180);
+
+                html += `
+                    <article class="news-card fade-in" style="animation-delay: ${index * 0.05}s" data-impact="${article.impact}">
+                        <div class="card-header">
+                            <span class="source-tag">${article.source}</span>
+                            <div class="impact-score ${impactClass}">
+                                <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                </svg>
+                                ${article.impact}
+                            </div>
+                        </div>
+                        <h3 class="news-title">
+                            <a href="${article.link}" target="_blank" rel="noopener noreferrer">${article.title}</a>
+                        </h3>
+                        <p class="news-summary">${summary}${summary.length >= 180 ? '...' : ''}</p>
+                        <div class="news-meta">
+                            <div class="news-date">
+                                <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                                ${formatDate(article.pubDate)}
+                            </div>
+                            <div class="card-actions">
+                                <button class="action-btn ${saved ? 'saved' : ''}" onclick="toggleSave('${article.id}', event)">
+                                    ${saved ? '★ Saved' : '☆ Save'}
+                                </button>
+                                <button class="action-btn" onclick="window.open('${article.link}', '_blank')">
+                                    Read →
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            });
+
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        function updateStats() {
+            document.getElementById('totalArticles').textContent = state.articles.length;
+            document.getElementById('highImpact').textContent = state.articles.filter(a => a.impact >= 75).length;
+            document.getElementById('savedCount').textContent = state.savedArticles.length;
+
+            document.getElementById('allCount').textContent = state.articles.length;
+            document.getElementById('savedTabCount').textContent = state.savedArticles.length;
+            document.getElementById('highTabCount').textContent = state.articles.filter(a => a.impact >= 75).length;
+            document.getElementById('businessCount').textContent = state.articles.filter(a => a.category === 'business').length;
+            document.getElementById('techCount').textContent = state.articles.filter(a => a.category === 'tech').length;
+
+            if (state.lastFetch) {
+                document.getElementById('lastUpdate').textContent = formatDate(state.lastFetch);
+            }
+        }
+
+        function updateUI() {
+            updateStats();
+            renderArticles();
+        }
+
+        // ============================================
+        // CONTROLS
+        // ============================================
+        function switchTab(tab) {
+            state.currentTab = tab;
+
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            event.target.closest('.tab').classList.add('active');
+
+            updateUI();
+        }
+
+        function filterByImpact(value) {
+            state.minImpact = parseInt(value);
+            document.getElementById('impactValue').textContent = value;
+            updateUI();
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            const isDark = body.getAttribute('data-theme') === 'dark';
+            body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+            document.getElementById('themeLabel').textContent = isDark ? 'Light' : 'Dark';
+            localStorage.setItem('forisa_theme', isDark ? 'light' : 'dark');
+        }
+
+        function toggleCompact() {
+            state.isCompact = !state.isCompact;
+            document.getElementById('compactBtn').classList.toggle('active', state.isCompact);
+            updateUI();
+        }
+
+        async function manualRefresh() {
+            const btn = document.getElementById('refreshBtn');
+            btn.classList.add('active');
+            btn.innerHTML = `
+                <svg class="btn-icon" style="animation: spin 1s linear infinite" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                </svg>
+                Refreshing...
+            `;
+
+            await fetchAllFeeds();
+
+            btn.classList.remove('active');
+            btn.innerHTML = `
+                <svg class="btn-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                </svg>
+                Refresh
+            `;
+        }
+
+        // ============================================
+        // TOAST NOTIFICATIONS
+        // ============================================
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+
+            const icons = {
+                success: '✓',
+                error: '✕',
+                info: 'ℹ'
             };
-        });
-    }
 
-    function startAutoRefresh() {
-        setInterval(function() {
-            if (AppState.settings.autoRefresh) loadNewsData();
-        }, AppState.settings.refreshInterval * 60 * 1000);
-    }
+            toast.innerHTML = `
+                <span style="font-size: 1.1rem">${icons[type]}</span>
+                <span>${message}</span>
+            `;
 
-    function init() {
-        applyTheme();
-        loadSettings();
-        DOM.currentDate.textContent = formatDate(new Date());
-        initEventListeners();
-        loadNewsData();
-        startAutoRefresh();
-        console.log('FORISA News Intelligence initialized');
-    }
+            container.appendChild(toast);
 
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', init);
-    } else {
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(100%)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // ============================================
+        // INITIALIZATION
+        // ============================================
+        function init() {
+            // Load theme preference
+            const savedTheme = localStorage.getItem('forisa_theme');
+            if (savedTheme) {
+                document.body.setAttribute('data-theme', savedTheme);
+                document.getElementById('themeLabel').textContent = savedTheme === 'dark' ? 'Dark' : 'Light';
+            }
+
+            // Load compact preference
+            const savedCompact = localStorage.getItem('forisa_compact');
+            if (savedCompact === 'true') {
+                state.isCompact = true;
+                document.getElementById('compactBtn').classList.add('active');
+            }
+
+            // Initial fetch
+            fetchAllFeeds();
+
+            // Auto refresh every 30 minutes
+            setInterval(fetchAllFeeds, CONFIG.REFRESH_INTERVAL);
+
+            // Update relative times every minute
+            setInterval(() => {
+                if (state.lastFetch) {
+                    document.getElementById('lastUpdate').textContent = formatDate(state.lastFetch);
+                }
+                updateUI();
+            }, 60000);
+        }
+
+        // Start
         init();
-    }
-
-})();
-
     </script>
 </body>
 </html>
-
